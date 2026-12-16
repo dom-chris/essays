@@ -309,6 +309,14 @@ footer{
   .reveal,.pullquote,.final-card{background:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.behind-text{margin:2.6rem 0 0;border-top:1px solid var(--rule);padding:1.35rem 0 0}
+.behind-text summary{cursor:pointer;color:var(--accent-deep);font-family:"Fraunces",Georgia,serif;font-size:1.25rem;line-height:1.5;font-weight:500}
+.behind-text summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.behind-text[open] summary{margin-bottom:1.35rem}
+.behind-text .note-body{color:var(--ink-soft)}
+.behind-text .note-body p:last-child{margin-bottom:0}
+@media print{.behind-text:not([open]) .note-body{display:block}}
 </style>
 </head>
 <body>
@@ -343,6 +351,16 @@ footer{
 <p class="pullquote"><em>“For many are called, but few are chosen.”</em> (Matthew 22:14)</p>
 <p>Perhaps the greatest tragedy would be to discover that, while professing love for the Father and longing to remain with him forever, we had quietly been building, brick by brick, the wall that separates us from him.</p>
 <div class="endmark" aria-hidden="true">◆</div>
+<details class="behind-text" id="behind-the-text">
+<summary>Behind the text</summary>
+<div class="note-body">
+<p>Brick by brick is a reflection on the distinction between believing in God and allowing God to be God.</p>
+<p>It explores the experience of a faith that remains sincere and deeply rooted in the heart, even when it becomes detached from its institutional foundations. It is possible to retain a genuine love for God while gradually assuming for oneself the authority to determine what that relationship entails.</p>
+<p>The meditation is not intended to question the sincerity of such faith, but to examine the subtle danger of making one's own understanding of God the ultimate measure of his will.</p>
+<p>At its heart lies a recognition that spiritual independence, however sincerely pursued, may eventually lead to a reversal of the very relationship it seeks to preserve: rather than allowing ourselves to be shaped in God's image, we begin to shape God in ours.</p>
+<p>It is from this recognition that the text considers the meaning of obedience, ecclesiastical authority and the surrender of the will — not as alternatives to love, but as possible expressions of its deepest authenticity.</p>
+</div>
+</details>
 </article>
 </main>
 <script>
@@ -354,6 +372,7 @@ footer{
   }
   window.addEventListener("scroll",update,{passive:true});
   window.addEventListener("resize",update);
+  document.getElementById("behind-the-text").addEventListener("toggle",update);
   update();
 })();
 </script>
