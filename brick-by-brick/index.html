@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4efe5">
+<title>Brick by brick</title>
+<meta name="description" content="A reflection on a father, his son, and the small choices that shape their relationship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efe5;
+  --paper-deep:#ebe3d5;
+  --paper-card:#faf7f0;
+  --ink:#191a1c;
+  --ink-soft:#4d5054;
+  --ink-faint:#77756f;
+  --rule:#c7beaf;
+  --accent:#31536f;
+  --accent-deep:#1d3448;
+  --accent-pale:#dce5eb;
+  --max:735px;
+  --wide:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 50% -10rem, rgba(49,83,111,.075), transparent 32rem),
+    var(--paper);
+  color:var(--ink);
+  font-family:"Source Serif 4", Georgia, serif;
+  font-size:19px;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.progress{
+  position:fixed;
+  inset:0 auto auto 0;
+  width:0;
+  height:3px;
+  background:var(--accent);
+  z-index:50;
+}
+.masthead{
+  position:relative;
+  max-width:920px;
+  margin:0 auto;
+  padding:4.6rem 1.6rem 3rem;
+  text-align:center;
+  border-bottom:1px solid var(--rule);
+  overflow:hidden;
+}
+.masthead:after{
+  content:"∿";
+  position:absolute;
+  left:50%;
+  bottom:-1.15rem;
+  transform:translateX(-50%);
+  width:4.8rem;
+  padding:.1rem .6rem;
+  background:var(--paper);
+  color:var(--accent);
+  font:300 2rem/1 "Fraunces",serif;
+  letter-spacing:.08em;
+}
+.kicker{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.85rem;
+  margin-bottom:1.7rem;
+  font:600 .7rem/1 "Inter",sans-serif;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker:before,.kicker:after{
+  content:"";
+  width:38px;
+  height:1px;
+  background:var(--accent);
+  opacity:.5;
+}
+h1{
+  margin:0 auto 1.25rem;
+  max-width:850px;
+  font-family:"Fraunces",serif;
+  font-size:clamp(3.15rem,7.5vw,5.6rem);
+  line-height:.98;
+  letter-spacing:-.03em;
+  font-weight:560;
+}
+h1 em{font-weight:390;color:var(--accent-deep)}
+.subtitle{
+  margin:0 auto 1.9rem;
+  max-width:650px;
+  font-family:"Fraunces",serif;
+  font-size:clamp(1.08rem,2vw,1.32rem);
+  line-height:1.48;
+  font-style:italic;
+  color:var(--ink-soft);
+}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:.45rem .75rem;
+  font:500 .75rem/1.4 "Inter",sans-serif;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+.meta .dot{color:var(--accent);opacity:.72}
+.layout{
+  position:relative;
+  max-width:var(--wide);
+  margin:0 auto;
+}
+.toc{
+  position:absolute;
+  left:1.25rem;
+  top:3.6rem;
+  width:190px;
+  font-family:"Inter",sans-serif;
+}
+.toc-inner{position:sticky;top:2.2rem}
+.toc-title{
+  margin:0 0 .85rem;
+  font-size:.65rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:700;
+}
+.toc a{
+  display:block;
+  padding:.32rem 0;
+  color:var(--ink-faint);
+  text-decoration:none;
+  font-size:.7rem;
+  line-height:1.28;
+  border-bottom:1px solid transparent;
+}
+.toc a:hover,.toc a:focus{color:var(--accent-deep)}
+article{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:3.7rem 1.65rem 5.2rem;
+}
+p{margin:0 0 1.36rem}
+.lede{
+  font-size:1.18rem;
+  line-height:1.64;
+}
+.lede:first-letter{
+  float:left;
+  margin:.04em .1em 0 0;
+  font-family:"Fraunces",serif;
+  font-size:4.75rem;
+  line-height:.8;
+  font-weight:600;
+  color:var(--accent-deep);
+}
+.section{
+  margin-top:3.55rem;
+  padding-top:.25rem;
+}
+.section:before{
+  content:"";
+  display:block;
+  width:52px;
+  height:2px;
+  margin:0 0 1.5rem;
+  background:var(--accent);
+  opacity:.7;
+}
+h2{
+  margin:0 0 1.55rem;
+  font:650 .76rem/1.25 "Inter",sans-serif;
+  letter-spacing:.155em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.beat{
+  margin:1.7rem 0;
+  font-family:"Fraunces",serif;
+  font-size:1.13rem;
+  line-height:1.52;
+  font-style:italic;
+  color:var(--ink-soft);
+}
+.standalone{
+  margin:1.75rem 0;
+  font-family:"Fraunces",serif;
+  font-size:1.3rem;
+  line-height:1.45;
+  color:var(--accent-deep);
+}
+.reveal{
+  margin:2.7rem -1.1rem 2.45rem;
+  padding:1.7rem 1.55rem 1.6rem;
+  border-top:1px solid var(--accent);
+  border-bottom:1px solid var(--accent);
+  background:linear-gradient(90deg,transparent,rgba(49,83,111,.055),transparent);
+  font-family:"Fraunces",serif;
+  font-size:1.28rem;
+  line-height:1.52;
+  text-align:center;
+}
+.pullquote{
+  margin:2.75rem -1rem;
+  padding:1.75rem 1.6rem;
+  border-left:3px solid var(--accent);
+  background:rgba(250,247,240,.7);
+  font-family:"Fraunces",serif;
+  font-size:1.27rem;
+  line-height:1.55;
+  font-style:italic;
+  color:var(--accent-deep);
+}
+.motto{
+  display:block;
+  margin:2.2rem 0;
+  text-align:center;
+  font-family:"Fraunces",serif;
+  font-size:1.25rem;
+  line-height:1.45;
+  font-style:italic;
+  color:var(--accent-deep);
+}
+.final-card{
+  position:relative;
+  margin:3.4rem -1.1rem 0;
+  padding:2.4rem 1.8rem 2.55rem;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  background:rgba(250,247,240,.72);
+}
+.final-card:before{
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:50%;
+  transform:translateX(-50%);
+  width:74px;
+  height:3px;
+  background:var(--accent);
+}
+.final-card .science{
+  margin:1.8rem 0 .2rem;
+  font-family:"Fraunces",serif;
+  font-size:clamp(2rem,6vw,3.25rem);
+  line-height:1.05;
+  font-style:italic;
+  font-weight:400;
+  text-align:center;
+  color:var(--accent-deep);
+}
+.final-card .translation{
+  margin:.4rem 0 2rem;
+  text-align:center;
+  font:600 .72rem/1.4 "Inter",sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+.final-lines{
+  margin-top:2rem;
+  font-family:"Fraunces",serif;
+  font-size:1.14rem;
+  line-height:1.58;
+}
+.final-lines p{margin-bottom:.7rem}
+.endmark{
+  text-align:center;
+  margin:3.2rem 0 0;
+  color:var(--accent);
+  font-size:1.05rem;
+  letter-spacing:.36em;
+}
+footer{
+  border-top:1px solid rgba(49,83,111,.18);
+  padding:1.45rem 1.5rem 2.5rem;
+  text-align:center;
+  font:500 .68rem/1.5 "Inter",sans-serif;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+@media(max-width:1030px){.toc{display:none}}
+@media(max-width:600px){
+  body{font-size:17.5px}
+  .masthead{padding:3.25rem 1.2rem 2.45rem}
+  article{padding:3rem 1.2rem 4.2rem}
+  .lede:first-letter{font-size:3.85rem}
+  .reveal,.pullquote,.final-card{margin-left:-.35rem;margin-right:-.35rem}
+}
+@media print{
+  .progress,.toc{display:none}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .masthead{padding-top:1cm}
+  article{max-width:17cm;padding-top:1cm}
+  a{color:inherit!important;text-decoration:none!important}
+  .reveal,.pullquote,.final-card{background:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="masthead">
+  <div class="kicker">Essay</div>
+  <h1>Brick by brick</h1>
+</header>
+<main class="layout">
+<article>
+<p class="lede">Imagine a father and his family. He is sovereign in his own home and the wealthiest of fathers, though his house may be modest in material terms, for it is filled with love and respect.</p>
+<p>His son, a young adult, loves him and wishes to remain with him.</p>
+<p>Now, the father goes away on a journey, leaving his wife to guide their children until his return.</p>
+<p>Because he is sovereign in his house, the father has set certain rules, some large and some small. The son knows he ought to love, respect, and honour his father, yet some of these rules bother him. They feel burdensome, even arbitrary.</p>
+<p>Take a simple example. The father dislikes butter in his jam or honey, so the mother asks her son not to use the same knife for both when making breakfast. Not everyone in the household likes butter; it is a small matter of consideration that helps everyone live harmoniously together.</p>
+<p>The son knows his father is fair and understands the reason behind the rule. Still, what is the big deal? He likes butter and he likes jam. What harm is there in a trace of butter in the jar? Having to organise breakfast like a ceremony takes away half the pleasure of the meal. Besides, is his mother not being a little too strict? Surely his father would not care so much about something so minor. And was his mother's role not merely advisory? After all, they were both adults.</p>
+<p>Even so, the son keeps the rule for a week. Then one morning, in a rush to get to work, he ignores it, just this once. He does so again, and again, until he follows the rule only when it suits him.</p>
+<p>Does the son truly love his father? Does he truly respect him?</p>
+<p>He certainly believes he does. Yet increasingly, he wants to love and respect his father on his own terms rather than according to what his father actually asks.</p>
+<p>Who, then, is sovereign in the household? Who is the son to decide which of his father's rules deserve obedience?</p>
+<p>It is one thing to recognise a father's authority and, through weakness, occasionally fall short. It is quite another to claim the right to decide when he ought to be obeyed. If the son obeys only when he agrees, it is no longer his father he obeys, but himself.</p>
+<p>Can he love or respect his father fully while reserving for himself the authority to define what that love and respect require? In making these small concessions to his own will, he is quietly moving away from his father, laying, in his heart and mind, brick by brick, the very wall that will one day separate them.</p>
+<p class="standalone">Consider this as an analogy for our relationship with God.</p>
+<p>Herein lies the deeper meaning of orthodoxy and catholicity. They are not merely about doctrinal precision or institutional belonging; they concern the disposition of our hearts toward God and the authority he has established.</p>
+<p>If God has indeed established one true Church to be the guardian of his teachings, the “pillar and foundation of the truth” (1 Timothy 3:15), can I disregard its teachings or neglect its guidance in understanding his revelation? Can I be my own pope—professing love for God while reserving for myself the final authority to decide what he teaches and requires?</p>
+<p>The danger is not merely that I might be mistaken in my beliefs. It is that, by assuming such authority, I might gradually cultivate within myself a disposition incompatible with full communion with God. For what is eternity with God if not dwelling in the Father's house, where he is sovereign?</p>
+<p>The last thing the Father desires is separation from his son. With a faint breath, he could tear down the entire wall. Yet he has made his son free. As the son has laid brick upon brick and the cement has hardened in his heart, the Father will not tear down, against his son's will, the wall his son has chosen to build.</p>
+<p>And when the Father returns to pass judgment, will we have formed the disposition needed to dwell in his house, or will we have spent our lives preparing to live apart from him—all while sincerely believing that we loved, respected, and honoured him?</p>
+<p>Obedience to the Father is no small matter. Our Lord himself tells us:</p>
+<p class="pullquote"><em>“If you love me, you will keep my commandments.”</em> (John 14:15)</p>
+<p>That demand reaches deeper than keeping rules; it requires surrendering our own will to the Father's. It is perhaps in that light that we ought also to weigh our Lord's warning:</p>
+<p class="pullquote"><em>“For many are called, but few are chosen.”</em> (Matthew 22:14)</p>
+<p>Perhaps the greatest tragedy would be to discover that, while professing love for the Father and longing to remain with him forever, we had quietly been building, brick by brick, the wall that separates us from him.</p>
+<div class="endmark" aria-hidden="true">◆</div>
+</article>
+</main>
+<script>
+(function(){
+  const bar=document.getElementById("progress");
+  function update(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0?Math.max(0,Math.min(100,window.scrollY/max*100)):0)+"%";
+  }
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  update();
+})();
+</script>
+</body>
+</html>
