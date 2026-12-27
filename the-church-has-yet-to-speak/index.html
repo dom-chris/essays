@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f3ede2">
+<title>The Church has yet to speak</title>
+<meta name="description" content="A Sunday essay on a young Christian's search for the Church in the contemporary religious landscape.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ede2;--paper2:#ebe2d4;--ink:#1a1917;--soft:#575149;--faint:#83796d;
+  --rule:#cbbfaa;--accent:#6b3742;--accent2:#40252c;--card:#faf6ee;
+  --max:720px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent2)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;padding:1.1rem max(1.25rem,env(safe-area-inset-left));z-index:10}
+.topbar a{text-decoration:none;color:var(--accent);font:600 .67rem/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.5rem}
+.hero{min-height:min(64vh,600px);display:grid;place-items:center;padding:6.5rem 1.5rem 4.5rem;background:radial-gradient(circle at 50% 8%,rgba(107,55,66,.10),transparent 28rem),var(--paper);border-bottom:1px solid var(--rule)}
+.hero-inner{max-width:890px;text-align:center}
+.kicker{font:700 .68rem/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.8rem}
+h1{font:550 clamp(3.1rem,8.4vw,6.8rem)/.95 Fraunces,Georgia,serif;letter-spacing:-.043em;margin:0;text-wrap:balance}
+.act{position:relative;padding:4.5rem 1.5rem}
+.prose{max-width:var(--max);margin:0 auto}
+.act h2{margin:0 0 2.1rem;font:700 1.17rem/1.35 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.act p{margin:0 0 1.42rem}
+.act p:last-child{margin-bottom:0}
+.act .lede{font-size:1.2rem;line-height:1.64}
+.act .beat{font-family:Fraunces,Georgia,serif;font-size:1.05rem;line-height:1.55;font-style:italic;color:var(--soft);margin:1.9rem 0}
+.act .isolate{font-family:Fraunces,Georgia,serif;font-size:1.13rem;line-height:1.55;margin:2rem 0;color:var(--accent2)}
+.act ul{margin:1.4rem 0 1.9rem;padding-left:1.45rem}
+.act li{padding-left:.25rem;margin:0 0 .6rem}
+.act li::marker{color:var(--accent)}
+.act.archive{background:linear-gradient(180deg,var(--paper),#eee5d7)}
+.act.history{background:linear-gradient(180deg,#eee5d7,#f1ece2)}
+.act.unity{background:linear-gradient(180deg,#f1ece2,#eee8e7)}
+.act.resemblance{background:linear-gradient(180deg,#eee8e7,#f1eee7)}
+.act.authority{background:linear-gradient(180deg,#f1eee7,#f3ede2)}
+.act.closing{background:radial-gradient(circle at 50% 83%,rgba(107,55,66,.075),transparent 36rem),var(--paper);padding-bottom:4rem}
+.pullquote{margin:1.8rem 0 2rem;padding:1.2rem 1.4rem;border-left:3px solid var(--accent);background:rgba(250,246,238,.7);font:italic 400 1.18rem/1.55 Fraunces,Georgia,serif;color:var(--accent2)}
+.final-line{font:400 clamp(1.38rem,3vw,1.78rem)/1.45 Fraunces,Georgia,serif;color:var(--accent2);margin-top:2.1rem!important;text-align:center;text-wrap:balance}
+.final-echo{font:italic 400 clamp(1.55rem,3.5vw,2rem)/1.45 Fraunces,Georgia,serif;color:var(--accent2);text-align:center;text-wrap:balance}
+.endmark{text-align:center;margin:3.2rem 0 0;color:var(--accent);letter-spacing:.45em}
+.companion{padding:2.8rem 1.5rem 4.8rem;background:#e8dfd1;border-top:1px solid var(--rule)}
+.companion details{max-width:var(--max);margin:auto}
+.companion summary{cursor:pointer;font:500 1.4rem/1.4 Fraunces,Georgia,serif;color:var(--accent2)}
+.companion details[open] summary{margin-bottom:1.7rem}
+.note-body{color:var(--soft);font-size:.98em}
+.note-body p{margin:0 0 1.42rem}
+.note-body p:last-child{margin-bottom:0}
+footer{padding:1.8rem 1.5rem 2.5rem;background:#d8cebf;text-align:center;font:600 .64rem/1.5 Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#766c60}
+footer a{color:inherit;text-decoration:none}
+@media(max-width:780px){
+  body{font-size:17.5px}
+  .hero{min-height:0;padding:6.2rem 1.15rem 3.8rem}
+  .act{padding:3.25rem 1.2rem}
+  .act h2{font-size:1.04rem;margin-bottom:1.55rem}
+  .pullquote{padding:1rem 1.15rem}
+  .companion{padding:2.4rem 1.2rem 3.5rem}
+  .act.closing{padding-bottom:3.25rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  .progress,.topbar,footer{display:none!important}
+  body{background:white;color:#000;font-size:11.5pt}
+  .hero{min-height:0;padding:1.5cm 0;background:white}
+  h1{font-size:34pt}
+  .act,.companion{background:white!important;padding:.7cm 0;border:0}
+  .prose,.companion details{max-width:17cm}
+  .act h2{break-after:avoid}
+  .pullquote{background:white}
+  .companion details:not([open])>.note-body{display:block;content-visibility:visible}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="topbar" aria-label="Essays"><a href="https://dom-chris.github.io/essays/">← Essays</a></nav>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Sunday essay</div>
+    <h1>The Church has yet to speak</h1>
+  </div>
+</header>
+<main>
+<article>
+<section class="act opening" id="opening"><div class="prose">
+<p class="lede">In a post-Covid world, in search of meaning, principally on YouTube and TikTok, a young European professional finds himself re-examining his religious beliefs.</p>
+<p>He grew up Catholic on the old continent, though religion had gradually become a rather peripheral aspect of his life. Like many of his generation, he now speaks English almost as comfortably as his mother tongue. The internet has opened up to him a religious landscape considerably more diverse than the one in which he grew up.</p>
+<p>He listens to American Evangelicals, British Anglicans, Orthodox converts and Muslim apologists. He discovers enthusiastic young men and women speaking about God with a conviction which he rarely encountered in his own surroundings. He becomes curious, reads a little and, in time, starts taking Christianity rather more seriously than he ever did as a child.</p>
+<p>He has always been a Christian. He would now like to be one in more than name.</p>
+</div></section>
+
+<section class="act archive" id="in-search"><div class="prose">
+<h2>In search of the Church</h2>
+<p>The thing is, he does not want to join a church. He wants to join <em>the</em> Church.</p>
+<p>But what is it? Was it really founded by Jesus? If so, what has become of it? And how, amongst all these people claiming to speak in the name of Christ, is he to recognise it?</p>
+<p>He is somewhat reassured to discover that Catholics, Orthodox and most Protestants agree that Jesus established one Church, that it will endure until the end of time and that its unity is rooted in a promise of Christ himself.</p>
+<p>What that unity consists of, and how he might recognise it today, remain somewhat less clear.</p>
+<p>He also discovers that St Paul describes the Church as the pillar and ground of the truth. This is rather encouraging. He need not have an opinion on justification, baptism or the Eucharist before joining the Church. Surely these are precisely the things he can expect the Church to teach him?</p>
+<p class="isolate">All he needs to do now is find it.</p>
+<p>His thoughts escape into the digital ether, crystallising into a few lines of text. A voice, human or artificial but distinctly Protestant, answers him:</p>
+<blockquote class="pullquote">The Church is to be recognised wherever the Gospel is rightly preached and the sacraments rightly administered.</blockquote>
+<p><em>Rightly</em>, it seems, is doing a lot of work(s) here (pun intended, if our Protestant friends will forgive it).</p>
+<p>For our young man had hoped to turn to the Church to learn the right understanding of the Gospel. He is now being asked to possess that understanding in order to recognise the Church to which he should turn to acquire it.</p>
+<p>Fortunately, there is Scripture. He is told that he can establish the correctness of what the various churches teach by examining Scripture himself. This is presumably what the various churches have been doing, with the results that he has before his eyes.</p>
+<p>There is something slightly unsettling about finding himself, in his efforts to become a more committed Christian, in a position where he is expected to adjudicate between the theological convictions of generations of Christians.</p>
+<p class="isolate">He had simply wanted to join the Church.</p>
+</div></section>
+
+<section class="act history" id="a-thousand-years"><div class="prose">
+<h2>A thousand years ago</h2>
+<p>Perhaps his difficulties are peculiar to the age in which he lives. Let us imagine for a moment that he had undertaken the same exercise in the year 800.</p>
+<p>Few Christians today would seriously contend that the Church established by Jesus did not exist then. To do so would be to call into question the very promises of Christ concerning his Church.</p>
+<p>And where would our young man have found it? By what characteristics would he have recognised its unity?</p>
+<p>There would have been schisms and disputes, of course. But across much of the Christian world he would have found local churches sharing:</p>
+<ul>
+<li>A common profession of the Nicene faith.</li>
+<li>A common sacramental life.</li>
+<li>Mutual recognition of their ecclesiastical ministries.</li>
+<li>Actual ecclesiastical and Eucharistic communion with one another.</li>
+</ul>
+<p>He would most naturally have found himself in the Catholic Church of the time, whether in the East or in the West. Had he joined a congregation in Rome or Constantinople, he would, at that point in history, have joined churches in communion with one another.</p>
+<p>Interestingly, communion with Rome would have provided him with a perfectly practical means of recognising that ecclesiastical communion. He need not have travelled to Rome, nor even spoken Latin.</p>
+<p>What is particularly interesting is that all these characteristics are still to be found in the Roman Catholic Church today. It continues to profess the Nicene faith, to celebrate the sacraments, to recognise a common ecclesiastical ministry and to maintain communion amongst its local churches across the world.</p>
+<p>Why, then, would the criteria which enabled him to recognise the Church in the year 800 cease to be sufficient when applied to that same communion today?</p>
+<p>And why Rome in the first place? Was the prominence of that particular city in the life of the early Church merely one of those accidents of history, or did it have something to do with a fisherman to whom Christ had entrusted certain responsibilities?</p>
+<p>If communion with Rome was a meaningful indication of ecclesiastical unity in the ninth century, one might reasonably wonder what significance it retains in the twenty-first.</p>
+<p>But let us not get ahead of ourselves.</p>
+</div></section>
+
+<section class="act unity" id="unity"><div class="prose">
+<h2>A unity of sorts</h2>
+<p>He is also introduced to the notion that the unity of the Church is a spiritual communion of true believers, irrespective of the denominations to which they belong.</p>
+<p>There is something perfectly intelligible in the idea that Christians may be united in Christ notwithstanding certain differences in their understanding of him. St Paul himself distinguishes between a unity of the Spirit which Christians are called to preserve and a unity of faith towards which they must progress.</p>
+<p>But how much disagreement is compatible with the unity promised by Christ? What precisely unites these believers, beyond their respective relationships with him? And how is our young man to recognise that unity?</p>
+<p>After all, the union of a believer with Christ is not quite the same thing as the unity of believers with one another. It is for the latter that Christ prayed, and for a rather explicit purpose: that the world might believe that the Father had sent him.</p>
+<p class="isolate">One might reasonably expect the world to have something to see.</p>
+<p>Curiously, the visible manifestations of unity by which we were able to recognise the Church in the year 800 no longer seem to be decisive in our efforts to recognise it today.</p>
+<p>He eventually discovers that, according to this understanding of the Church, only God knows infallibly who belongs to it.</p>
+<p><em>Allahu a'lam</em>, as some of the other people he has been listening to on YouTube would say.</p>
+<p class="isolate">God knows best.</p>
+</div></section>
+
+<section class="act resemblance" id="family-resemblance"><div class="prose">
+<h2>An unexpected family resemblance</h2>
+<p>The Islamic expression is not entirely innocent.</p>
+<p>The idea of regarding Islam, from a Christian theological perspective, as a form of Christian heresy is hardly original. St John of Damascus was already entertaining it in the eighth century.</p>
+<p>What is particularly intriguing is the extent to which certain aspects of Islam appear to anticipate the logic of the Reformation.</p>
+<p>There is the conviction that an original divine truth has been obscured by the religious community entrusted with it. There is the rejection of ecclesiastical authority, a suspicion towards traditional forms of Christian devotion, particularly Marian devotion, and, above all, the extraordinary place accorded to the Book.</p>
+<p>Muslims do not, of course, regard Islam as an innovation. They understand the essential message revealed to Muhammad to be the same as that communicated to Abraham, Moses and Jesus. The claim is one of restoration.</p>
+<p>In its treatment of Scripture, the Islamic position is rather consistent.</p>
+<p>Muslims recognise something which seems to receive remarkably little attention in popular Protestant discourse: that a written revelation is necessarily received in a particular language.</p>
+<p>The Qur'an is revealed in Arabic. Its translation is not the Arabic Qur'an.</p>
+<p>If one wishes to make a written linguistic corpus one's sole infallible rule of faith, the distinction between the words communicated by God and the words chosen by a translator seems of considerable importance.</p>
+<p>Our young man may speak impeccable English, but he speaks neither Hebrew, nor Aramaic, nor Koine Greek. He must therefore rely upon the linguistic competence and theological judgment of others to access the very authority which was supposed to enable him to judge their teaching.</p>
+<p>The translator may, of course, be right. We are back to that rather industrious little word.</p>
+<p>Islam also offers an answer, at least in principle, to another difficulty. Through its tradition of recitation and memorisation, the revealed text is accessible even to those who cannot read.</p>
+<p>The Protestant position, by contrast, presents a curious anachronism. The Reformation coincided with the democratisation of the book. The Church which it sought to restore did not.</p>
+<p>How was an illiterate Christian in the year 800 supposed to establish, against the standard of Scripture, the correctness of what his Church was teaching him? He could certainly receive the Gospel orally, but he would have little independent means of establishing that it was being rightly preached.</p>
+<p>There are, naturally, profound differences between Islam and Protestantism, not least concerning the divinity of Christ. Nor does the comparison suggest that the Reformers derived their doctrines from Islam. The resemblance concerns the relationship between revelation, Scripture and religious authority.</p>
+<p>There is nevertheless a delicious irony in the fact that Catholics are sometimes criticised by their separated Christian brethren for recognising that Muslims worship the same God.</p>
+<p>Even Luther, in his <em>Large Catechism</em>, acknowledged that Muslims could worship the one true God without knowing him as he had revealed himself in Christ.</p>
+<p class="isolate">How very Catholic of him.</p>
+</div></section>
+
+<section class="act authority" id="book-and-church"><div class="prose">
+<h2>An infallible book and a fallible Church</h2>
+<p>But let us return to our young man and his search for the Church.</p>
+<p>How much more comfortable he would be if he could simply turn to the Church which St Paul describes as the pillar and ground of the truth. He could discover Scripture through the Church, rather than having to decipher Scripture in order to discover the Church.</p>
+<p>But here our Protestant friends protest (pun intended): how can an institution composed of fallible human beings possibly be infallible in matters of doctrine?</p>
+<p>Before answering that question about the Church, it might be instructive to ask it about the Bible.</p>
+<p>Scripture, after all, was written by fallible human beings. Yet few classical Protestants would entertain the idea that Scripture, in communicating divine truth to us, might be teaching us falsehood.</p>
+<p>What makes its infallibility conceivable is not the infallibility of its human authors, but the divine assistance they received.</p>
+<p>Why, then, is the principle so readily accepted in the case of Scripture and so readily dismissed in the case of the Church?</p>
+<p>The question is not whether God could preserve his Church from doctrinal error. Plainly, he could. The question is whether he promised to do so.</p>
+<p>It is rather curious, after all, that a religion founded upon the coming of God himself into our world should come to be understood as one in which the sole infallible teaching authority accessible to us is a collection of written texts, rather than the Church which he established and which gave us the very canon of Scripture.</p>
+</div></section>
+
+<section class="act closing" id="rome"><div class="prose">
+<h2>Rome</h2>
+<p>Perhaps he will eventually find his way back to the Church in which he was baptised.</p>
+<p>What is remarkable is how far we have accompanied him in his exploration without once presenting him with a positive case for Catholicism.</p>
+<p>We have not defended apostolic succession, appealed to Sacred Tradition or attempted to establish the primacy of Peter. We have not discussed papal infallibility or a single Marian dogma.</p>
+<p>His questions have been rather elementary, and the answers one might naturally expect to receive are no less so:</p>
+<ul>
+<li>If Christ established one Church, surely that Church ought to be identifiable.</li>
+<li>If he promised it unity, surely that unity ought to be recognisable in the actual communion of its members.</li>
+<li>If the Church is the pillar and ground of the truth, surely one ought to be able to turn to it to learn the truth, rather than having to establish the truth in order to recognise it.</li>
+<li>If Christ entrusted the Church with a teaching authority, surely that authority ought to be capable of settling questions of doctrine rather than leaving each believer to adjudicate between competing interpretations.</li>
+<li>If the Church enjoyed these characteristics a thousand years ago, surely they should enable us to recognise it today.</li>
+<li>And if Rome occupied a distinctive place in the unity of that Church then, might there not be something worth investigating in the place it occupies today?</li>
+</ul>
+<p>What is striking is how naturally the Catholic answers seem to suggest themselves. There is an almost disconcerting simplicity to them, as though they were the answers one might have expected to receive before being introduced to the complexities of our theological disagreements.</p>
+<p>This is not, in itself, a demonstration of the truth of Catholicism. But it is a rather reassuring thought on a Sunday morning.</p>
+<p class="final-line">For Rome seems to stand remarkably tall.</p>
+<p class="final-echo">And she has yet to speak.</p>
+<div class="endmark" aria-hidden="true">◆</div>
+</div></section>
+
+<aside class="companion" aria-label="Companion note">
+<details id="behind-the-text">
+<summary>Behind the text</summary>
+<div class="note-body">
+<p>The essay is, in a sense, an exercise in making the questions precede the controversy. It is not a conventional defence of Catholicism, but an exploration of ecclesiology through the predicament of an ordinary Christian trying to make sense of the contemporary religious landscape. Its central question is not initially which Church is right, but something more fundamental: how is a Christian supposed to recognise the Church that Christ established?</p>
+<p>The author deliberately avoids much of the vocabulary of traditional Catholic apologetics. <em>Sola scriptura</em>, the invisible Church, private judgment and papal supremacy are all present as underlying questions, yet none is formally introduced as a subject of dispute. The reader encounters the problems before encountering the theological categories into which they are ordinarily placed. This allows familiar controversies to be approached afresh, before the reader instinctively reaches for the established arguments of his own religious tradition.</p>
+<p>The young man's predicament also gives an accessible expression to a relatively sophisticated epistemological problem: he had hoped to turn to the Church to learn the truth, yet finds himself expected to establish the truth in order to recognise the Church. The recurring use of the word <em>rightly</em>, with its understated irony, gives this difficulty a literary expression throughout the essay.</p>
+<p>The historical excursion into the year 800 serves to detach the question of ecclesiastical identity from the denominational landscape through which modern Christians are accustomed to thinking about it. Rather than asking which contemporary conception of the Church is correct, the author invites the reader to consider how the Church might actually have been recognised at a particular moment in its history, and whether those same criteria retain their significance today.</p>
+<p>The Islamic comparison is another exercise in intellectual displacement. It allows certain familiar Protestant assumptions about revelation, Scripture and religious authority to be examined from a rather less familiar vantage point. The intention is not to establish a theological equivalence between Islam and Protestantism, but to illuminate a certain structural resemblance between their respective claims to restoration.</p>
+<p>There is also a deliberate asymmetry in the essay. Catholicism is approached not primarily through an exposition of its own claims, but through the difficulties encountered in alternative accounts of the Church. The author seeks to make Catholic ecclesiology appear not initially as an elaborate theological system, but as an intelligible answer to a series of relatively elementary questions.</p>
+<p>The concluding personification of Rome is therefore more than a literary flourish. There is a symmetry between the opening and the closing of the essay: a young man who began his journey listening to an extraordinary multitude of religious voices finds himself contemplating an authority whose voice he has yet to hear.</p>
+<p>The essay does not so much invite the reader to agree with Rome as to reconsider whether Rome deserves to be heard. It ends, quite deliberately, where a conventional defence of Catholicism might begin.</p>
+</div>
+</details>
+</aside>
+</article>
+</main>
+<footer><a href="https://dom-chris.github.io/essays/">Essays</a></footer>
+<script>
+(function(){
+  const bar=document.getElementById("progress");
+  const note=document.getElementById("behind-the-text");
+  function update(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0?Math.max(0,Math.min(100,window.scrollY/max*100)):0)+"%";
+  }
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  note.addEventListener("toggle",update);
+  if(location.hash==="#behind-the-text")note.open=true;
+  window.addEventListener("hashchange",()=>{if(location.hash==="#behind-the-text")note.open=true;});
+  let expandedBeforePrint=false;
+  window.addEventListener("beforeprint",()=>{expandedBeforePrint=note.open;note.open=true;});
+  window.addEventListener("afterprint",()=>{note.open=expandedBeforePrint;});
+  update();
+})();
+</script>
+</body>
+</html>
