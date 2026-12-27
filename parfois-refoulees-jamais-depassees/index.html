@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5efe3">
+<title>Parfois refoulées, jamais dépassées</title>
+<meta name="description" content="Les lois sont fragiles. Les traditions sont patientes. Un essai sur la Sunna, le précédent prophétique et les limites de la réforme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5efe3;
+  --paper-deep:#ece2d2;
+  --paper-card:#faf6ee;
+  --ink:#1b1916;
+  --ink-soft:#514b43;
+  --ink-faint:#7c7469;
+  --rule:#c9bda9;
+  --accent:#712e2c;
+  --accent-deep:#4d1f1e;
+  --accent-pale:#ead9d3;
+  --max:720px;
+  --wide:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 50% -12rem, rgba(113,46,44,.055), transparent 32rem),
+    var(--paper);
+  color:var(--ink);
+  font-family:"Source Serif 4", Georgia, serif;
+  font-size:19px;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.progress{
+  position:fixed; inset:0 auto auto 0;
+  height:3px; width:0;
+  background:var(--accent);
+  z-index:50;
+}
+.masthead{
+  max-width:900px;
+  margin:0 auto;
+  padding:4.2rem 1.6rem 2.55rem;
+  text-align:center;
+  border-bottom:1px solid var(--rule);
+}
+.kicker{
+  display:flex; align-items:center; justify-content:center; gap:.85rem;
+  margin-bottom:1.65rem;
+  font:600 .71rem/1 "Inter",sans-serif;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--accent);
+}
+.kicker:before,.kicker:after{
+  content:""; width:38px; height:1px; background:var(--accent); opacity:.52;
+}
+h1{
+  margin:0 auto 1.15rem;
+  max-width:830px;
+  font-family:"Fraunces",serif;
+  font-size:clamp(2.9rem,7vw,5.15rem);
+  line-height:.99;
+  letter-spacing:-.028em;
+  font-weight:570;
+}
+h1 em{font-weight:430;color:var(--accent-deep)}
+.subtitle{
+  margin:0 auto 1.9rem;
+  max-width:690px;
+  font-family:"Fraunces",serif;
+  font-size:clamp(1.18rem,2.4vw,1.5rem);
+  line-height:1.42;
+  font-style:italic;
+  color:var(--ink-soft);
+}
+.meta{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem .75rem;
+  font:500 .76rem/1.4 "Inter",sans-serif;
+  letter-spacing:.065em; text-transform:uppercase; color:var(--ink-faint);
+}
+.meta .dot{color:var(--accent);opacity:.7}
+.layout{
+  position:relative;
+  max-width:var(--wide);
+  margin:0 auto;
+}
+.toc{
+  position:absolute;
+  left:1.4rem;
+  top:3.6rem;
+  width:180px;
+  font-family:"Inter",sans-serif;
+}
+.toc-inner{position:sticky;top:2.2rem}
+.toc-title{
+  margin:0 0 .85rem;
+  font-size:.65rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:700;
+}
+.toc a{
+  display:block;
+  padding:.29rem 0;
+  color:var(--ink-faint);
+  text-decoration:none;
+  font-size:.71rem;
+  line-height:1.3;
+  border-bottom:1px solid transparent;
+}
+.toc a:hover,.toc a:focus{color:var(--accent-deep)}
+article{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:3.5rem 1.65rem 5rem;
+}
+p{margin:0 0 1.36rem}
+.lede{
+  font-size:1.19rem;
+  line-height:1.64;
+}
+.lede:first-letter{
+  float:left;
+  margin:.04em .1em 0 0;
+  font-family:"Fraunces",serif;
+  font-size:4.8rem;
+  line-height:.8;
+  font-weight:600;
+  color:var(--accent-deep);
+}
+.section{
+  margin-top:3.35rem;
+  padding-top:.25rem;
+}
+.section:before{
+  content:"";
+  display:block;
+  width:52px;height:2px;
+  margin:0 0 1.5rem;
+  background:var(--accent);
+  opacity:.72;
+}
+h2{
+  margin:0 0 1.55rem;
+  font:650 .76rem/1.25 "Inter",sans-serif;
+  letter-spacing:.155em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.beat{
+  margin:1.65rem 0;
+  font-family:"Fraunces",serif;
+  font-size:1.12rem;
+  line-height:1.52;
+  font-style:italic;
+  color:var(--ink-soft);
+}
+.question{font-weight:600}
+.nine{
+  display:block;
+  margin:2.45rem 0 2.55rem;
+  text-align:center;
+  font-family:"Fraunces",serif;
+  font-weight:300;
+  font-style:italic;
+  font-size:clamp(3.25rem,8vw,4.5rem);
+  line-height:1;
+  color:var(--accent);
+  letter-spacing:.015em;
+}
+.triptych{
+  margin:2rem 0 2.2rem;
+  text-align:center;
+  font-family:"Fraunces",serif;
+  font-size:1.55rem;
+  line-height:1.5;
+  color:var(--accent-deep);
+}
+.triptych span{display:block}
+.pullquote{
+  margin:2.8rem -1.25rem 2.6rem;
+  padding:1.65rem 1.65rem 1.55rem;
+  border-top:1px solid var(--accent);
+  border-bottom:1px solid var(--accent);
+  background:linear-gradient(90deg,transparent,rgba(113,46,44,.045),transparent);
+  font-family:"Fraunces",serif;
+  font-size:1.28rem;
+  line-height:1.55;
+  font-style:italic;
+}
+.pullquote cite{
+  display:block;
+  margin-top:.75rem;
+  font:600 .68rem/1.45 "Inter",sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+strong{font-weight:650}
+em{font-style:italic}
+sup.note-ref{
+  font:600 .64em/1 "Inter",sans-serif;
+  vertical-align:super;
+}
+sup.note-ref a{
+  color:var(--accent);
+  text-decoration:none;
+  padding:0 .05em;
+}
+sup.note-ref a:hover{text-decoration:underline}
+.closing{
+  position:relative;
+  margin:4rem -1.25rem 0;
+  padding:2.3rem 1.7rem 2.4rem;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  background:rgba(250,246,238,.68);
+}
+.closing:before{
+  content:"";
+  position:absolute;
+  top:-1px;left:50%;transform:translateX(-50%);
+  width:72px;height:3px;background:var(--accent);
+}
+.closing .nine{margin:1.4rem 0 2rem}
+.closing .last-question{
+  font-family:"Fraunces",serif;
+  font-size:1.28rem;
+  font-weight:600;
+  line-height:1.5;
+}
+.closing .final{
+  margin-top:1.9rem;
+  font-family:"Fraunces",serif;
+  font-size:1.17rem;
+  font-style:italic;
+}
+.endmark{
+  text-align:center;
+  margin:3.2rem 0 0;
+  color:var(--accent);
+  font-size:1.1rem;
+  letter-spacing:.36em;
+}
+.notes-wrap{
+  border-top:1px solid var(--rule);
+  background:var(--paper-deep);
+}
+.notes{
+  max-width:960px;
+  margin:0 auto;
+  padding:3.6rem 1.65rem 5rem;
+}
+.notes h2{
+  margin-bottom:2.1rem;
+  font-size:.82rem;
+}
+.notes-grid{
+  columns:2 360px;
+  column-gap:3rem;
+}
+.note{
+  break-inside:avoid;
+  margin:0 0 1.15rem;
+  font-size:.86rem;
+  line-height:1.56;
+  color:#413c36;
+}
+.note .num{
+  color:var(--accent);
+  font-family:"Inter",sans-serif;
+  font-size:.72rem;
+  font-weight:700;
+}
+.back{
+  margin-left:.35rem;
+  color:var(--accent);
+  text-decoration:none;
+  font-family:"Inter",sans-serif;
+  font-size:.7rem;
+}
+footer{
+  border-top:1px solid rgba(113,46,44,.18);
+  padding:1.4rem 1.5rem 2.4rem;
+  text-align:center;
+  font:500 .68rem/1.5 "Inter",sans-serif;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+@media(max-width:1030px){.toc{display:none}}
+@media(max-width:600px){
+  body{font-size:17.5px}
+  .masthead{padding:3.1rem 1.2rem 2rem}
+  article{padding:2.8rem 1.2rem 4rem}
+  .lede:first-letter{font-size:3.8rem}
+  .pullquote,.closing{margin-left:-.35rem;margin-right:-.35rem}
+  .notes{padding:3rem 1.2rem 4rem}
+  .notes-grid{columns:1}
+}
+@media print{
+  .progress,.toc{display:none}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .masthead{padding-top:1cm}
+  article{max-width:17cm;padding-top:1cm}
+  .notes-wrap{background:#fff}
+  a{color:inherit!important;text-decoration:none!important}
+  .pullquote,.closing{background:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<meta name="robots" content="noindex">
+<style>
+.draft-reading-bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1rem;padding:.7rem max(1.2rem,calc((100% - 960px)/2));border-bottom:1px solid rgba(113,82,61,.24);background:rgba(113,82,61,.05);color:#685747;font:600 .72rem/1.5 system-ui,sans-serif;letter-spacing:.025em}
+.draft-reading-bar a{color:inherit;text-decoration:none}
+.draft-reading-bar a:hover,.draft-reading-bar a:focus-visible{text-decoration:underline}
+.draft-reading-bar span{display:inline-block}
+@media print{.draft-reading-bar a{display:none}.draft-reading-bar{background:transparent}}
+</style>
+</head>
+<body>
+<div class="draft-reading-bar" role="navigation" aria-label="Navigation des essais"><a href="../#assenting">← Retour aux essais</a><span>Version de travail · Août 2026</span></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="kicker">Essai du week-end</div>
+  <h1>Parfois refoulées,<br><em>jamais dépassées</em></h1>
+  <p class="subtitle">Les lois sont fragiles. Les traditions sont patientes.</p>
+  <div class="meta"><span>Religion &amp; histoire</span><span class="dot">◆</span><span>Long format</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Sommaire">
+  <div class="toc-inner">
+    <p class="toc-title">Dans cet essai</p>
+    <a href="#sunna">La Sunna</a>
+    <a href="#bukhari">Bukhari, Muslim et Aïcha</a>
+    <a href="#mariage">Le mariage</a>
+    <a href="#sahih">Sahih</a>
+    <a href="#etau">L’étau</a>
+    <a href="#poule">La poule et l’œuf</a>
+    <a href="#muta">Mutʿa</a>
+    <a href="#force">Force et limite</a>
+    <a href="#reste">Ce qu’il reste</a>
+    <a href="#gambit">Le dernier gambit</a>
+    <a href="#appris">Ce que nous avons appris</a>
+    <a href="#jaccuse">J’accuse</a>
+    <a href="#notes">Notes</a>
+  </div>
+</nav>
+
+<article>
+<p class="lede">Il y a quelques mois, l’Irak revint sur plus de soixante ans de progrès dans le droit de la famille.<sup class="note-ref" id="ref-1"><a href="#note-1">1</a></sup></p>
+<p>Depuis 1959, le pays disposait de l’une des législations les plus modernes de la région. Pour le mariage, la règle était simple : il fallait normalement avoir dix-huit ans.<sup class="note-ref"><a href="#note-1">1</a></sup></p>
+<p>Au début de 2025, un premier projet menaça cette limite.</p>
+<p>À première vue, il fut battu : l’âge minimum fut préservé.<sup class="note-ref" id="ref-2"><a href="#note-2">2</a></sup></p>
+<p>Six mois plus tard, pourtant, un nouveau code ouvrit une autre voie. Devant les tribunaux chargés des affaires familiales, les musulmans chiites pouvaient désormais choisir leur droit religieux plutôt que la loi de 1959.<sup class="note-ref" id="ref-3"><a href="#note-3">3</a></sup></p>
+<p>Et avec elle réapparut un chiffre que plus de soixante ans de droit civil avaient tenu à distance.</p>
+<p class="question"><strong>Neuf ans comme âge minimum du mariage. Pour les filles seulement.</strong><sup class="note-ref" id="ref-4"><a href="#note-4">4</a></sup></p>
+<span class="nine">Neuf !</span>
+<p>On pourrait encore croire à une particularité du chiisme irakien.</p>
+<p class="beat">Alors regardons l’Afghanistan.</p>
+<p>En juin 2025, dans le Helmand, un père donna en mariage sa fille, âgée de moins de huit ans, à un homme de plusieurs décennies son aîné.<sup class="note-ref" id="ref-5"><a href="#note-5">5</a></sup></p>
+<p>Devant l’indignation, les Taliban intervinrent.</p>
+<p>Mais leur tribunal ne déclara pas le mariage impossible.</p>
+<p>Il décida que la fillette serait remise à l’homme lorsqu’elle aurait neuf ans.<sup class="note-ref"><a href="#note-5">5</a></sup></p>
+<p>Les Taliban ne sont pas chiites. Leur droit est sunnite, de tradition hanafite.<sup class="note-ref" id="ref-6"><a href="#note-6">6</a></sup></p>
+<p>Irak chiite. Afghanistan sunnite.</p>
+<p>Deux pays, deux traditions juridiques, de part et d’autre de la grande fracture de l’islam.</p>
+<p>Les deux cas ne reposent pas sur un mécanisme doctrinal identique.</p>
+<p>Ce qui importe, à ce stade, est plus simple : de part et d’autre de cette fracture, le même chiffre extraordinairement bas reste juridiquement intelligible.</p>
+<span class="nine">Neuf.</span>
+<p>Mais le mot « mariage » cache encore l’essentiel et l’horreur.</p>
+<p>Neuf ans n’est pas seulement l’âge auquel une fille peut devenir épouse. C’est aussi l’âge à partir duquel l’union peut être consommée.<sup class="note-ref" id="ref-7"><a href="#note-7">7</a></sup></p>
+<p>Une enfant qui devrait encore être à l’école primaire peut ainsi devenir sexuellement disponible pour un homme adulte dans le cadre du mariage.</p>
+<p>Alors d’où vient ce chiffre ?</p>
+<p>Une règle aussi extraordinaire, encore capable de produire du droit au XXIe siècle, doit bien venir de l’autorité religieuse la plus haute.</p>
+<p>Du Coran ?</p>
+<p class="beat">Pas exactement.</p>
+
+<section class="section" id="sunna">
+<h2>La Sunna</h2>
+<p>À partir d’ici, nous regarderons surtout le sunnisme.</p>
+<p>La raison est simple : près de neuf musulmans sur dix sont sunnites. C’est, de très loin, la branche majoritaire de l’islam.<sup class="note-ref" id="ref-8"><a href="#note-8">8</a></sup></p>
+<p>Pour comprendre ce qui suit, il faut d’abord éviter une confusion fréquente.</p>
+<p>On présente souvent le Coran comme « la Bible des musulmans ».</p>
+<p class="beat">L’image est trompeuse.</p>
+<p>La Bible rassemble des textes de natures très différentes : des paroles attribuées directement à Dieu, mais aussi des récits, l’histoire d’Israël, les biographies de Jésus que sont les Évangiles, les lettres des apôtres ou encore le récit des premières communautés chrétiennes.</p>
+<p>Le Coran n’est pas construit ainsi.</p>
+<p>Dans l'islam classique, il est tout entier considéré comme la parole de Dieu. Pour chercher un parallèle dans la Bible, il faudrait plutôt penser aux tables de la Loi ou, dans le Nouveau Testament, aux paroles de Jésus traditionnellement imprimées en rouge — même si l’analogie reste imparfaite.<sup class="note-ref" id="ref-9"><a href="#note-9">9</a></sup></p>
+<p>La vie de Mahomet, ses paroles, ses gestes, les circonstances entourant les révélations et une grande partie de leur première interprétation se trouvent ailleurs.</p>
+<p>D’abord dans les hadiths : les récits transmis de ce que Mahomet aurait dit, fait, permis ou interdit.</p>
+<p>C’est principalement à travers eux que se construit la Sunna : l’exemple du Prophète, auquel le croyant doit se conformer.</p>
+<p>Autour d’eux se développent aussi la <em>sīra</em>, la biographie traditionnelle de Mahomet, et le <em>tafsīr</em>, la tradition d’interprétation du Coran.</p>
+<p>Autrement dit, le Coran donne le texte révélé.</p>
+<p>La Tradition fournit une grande partie de l’histoire, du contexte et du mode d’emploi.</p>
+<p>Et c’est dans cette Tradition que nous retrouvons notre chiffre : <strong>neuf</strong>.</p>
+</section>
+
+<section class="section" id="bukhari">
+<h2>Bukhari, Muslim et Aïcha</h2>
+<p>Le parallèle avec le christianisme peut nous aider encore une fois.</p>
+<p>Le christianisme nous est parvenu d’abord par le témoignage des apôtres, puis par les générations qui l’ont recueilli, transmis et interprété : les Pères de l’Église.</p>
+<p>Le sunnisme possède lui aussi ses grandes figures de transmission.</p>
+<p class="beat">Deux noms dominent : Bukhari et Muslim.</p>
+<p>Pour mesurer leur poids religieux, un lecteur chrétien peut penser à quelque chose entre saint Paul et les Pères de l’Église.</p>
+<p>Leurs deux grands recueils de hadiths, le <em>Sahih al-Bukhari</em> et le <em>Sahih Muslim</em>, sont devenus les collections les plus autorisées de la tradition sunnite.<sup class="note-ref" id="ref-10"><a href="#note-10">10</a></sup></p>
+<p>Mais la comparaison avec Paul s’arrête là.</p>
+<p>Paul écrivait quelques décennies après Jésus.</p>
+<p>Bukhari et Muslim naissent près de deux siècles après Mahomet.</p>
+<p>Ils ne l’ont jamais connu.</p>
+<p>Leur rôle est de recueillir des récits qui se transmettent de génération en génération et qui, par une chaîne de transmetteurs, sont censés remonter jusqu’à ceux qui l’ont connu.</p>
+<p>Ces premiers témoins, l'islam les appelle les Compagnons.</p>
+<p>Ils occupent, dans notre comparaison, la place des apôtres.</p>
+<p>Et parmi eux se trouve Aïcha.</p>
+<p>Épouse de Mahomet. Fille d'Abu Bakr, son proche compagnon et premier successeur. « Mère des croyants ». Et l’une des principales sources de la tradition sur les paroles, les gestes et jusqu’à la vie privée du Prophète.<sup class="note-ref" id="ref-11"><a href="#note-11">11</a></sup></p>
+<p>Si l’on cherche un parallèle chrétien, elle appartient donc au monde de Jean, de Matthieu et des Douze : celui des témoins auxquels la tradition prétend remonter.</p>
+<p>Et c’est à Aïcha que Bukhari et Muslim font remonter l’un des récits les plus célèbres de la tradition sunnite concernant notre chiffre : <strong>neuf</strong>.</p>
+</section>
+
+<section class="section" id="mariage">
+<h2>Le mariage</h2>
+<p>Revenons un instant au commencement.</p>
+<p>Bien avant Aïcha, il y eut Khadija.</p>
+<p>Mahomet avait vingt-cinq ans lorsqu’il épousa cette riche commerçante de La Mecque, plus âgée que lui et déjà veuve. Pendant près d’un quart de siècle, elle resta sa seule épouse.</p>
+<p>Et lorsque, vers l’âge de quarante ans, Mahomet revint bouleversé d’une retraite dans la grotte de Hira, après ce que la tradition présente comme sa première révélation, c’est vers elle qu’il se tourna.</p>
+<p>Khadija le rassura.</p>
+<p>Puis elle le conduisit auprès de son cousin Waraqa ibn Nawfal, un chrétien connaissant les Évangiles.</p>
+<p>Mahomet lui raconta ce qu’il venait de vivre.</p>
+<p>Waraqa lui répondit qu’il avait rencontré le même messager céleste que celui envoyé autrefois à Moïse.</p>
+<p>Ainsi commence, dans la tradition sunnite, l’histoire de la Révélation.<sup class="note-ref" id="ref-12"><a href="#note-12">12</a></sup></p>
+<p>Et détail qui prendra bientôt toute son importance : chez Bukhari, c’est Aïcha elle-même qui nous transmet ce récit.</p>
+<p>Après la mort de Khadija, Mahomet se remaria.</p>
+<p>Parmi ses nouvelles épouses, l’une allait occuper une place sans équivalent dans la mémoire de l’islam.</p>
+<p class="beat">Aïcha.</p>
+<p>Selon Bukhari et Muslim, Mahomet disait l’avoir vue avant leur mariage dans un rêve. Un ange la lui présentait enveloppée dans une étoffe de soie : « Voici ta femme. »</p>
+<p>Si cela venait de Dieu, pensait-il, cela s’accomplirait.<sup class="note-ref" id="ref-13"><a href="#note-13">13</a></sup></p>
+<p>Et cela s’accomplit.</p>
+<p>Aïcha allait devenir bien davantage qu’une épouse.</p>
+<p>Parce qu’elle avait vécu dans l’intimité de Mahomet, elle devint l’une des grandes mémoires de sa vie : ses paroles, ses habitudes, ses gestes privés, ses décisions, jusqu’à ses relations avec ses femmes.</p>
+<p>Plus de traditions sur Mahomet remontent à elle qu’à aucune autre femme.<sup class="note-ref" id="ref-14"><a href="#note-14">14</a></sup></p>
+<p>Une sorte d’apôtre de l’intimité du Prophète.</p>
+<p>Une femme dont le témoignage allait aider des générations de musulmans à comprendre comment Mahomet avait vécu — et donc comment eux-mêmes devaient vivre.</p>
+<p>C’est cette Aïcha que la tradition nous présente comme promise à Mahomet par un rêve venu de Dieu.</p>
+<p>Et c’est cette Aïcha que Mahomet épouse.</p>
+<p class="beat">Elle a six ans.</p>
+</section>
+
+<section class="section" id="sahih">
+<h2>Sahih</h2>
+<p>Aïcha raconte elle-même la suite.</p>
+<p>Mahomet l’épouse lorsqu’elle a six ans.</p>
+<p>Elle est amenée chez lui lorsqu’elle en a neuf et le mariage est alors consommé.<sup class="note-ref" id="ref-15"><a href="#note-15">15</a></sup></p>
+<p>Mahomet a alors un peu plus de cinquante ans.</p>
+<p>Voici donc d’où vient notre chiffre.</p>
+<span class="nine">Neuf.</span>
+<p>L’âge auquel, selon la tradition sunnite, Mahomet consomma son mariage avec Aïcha.</p>
+<p>C’est cet exemple qui, plus de treize siècles plus tard, continue de peser sur le droit et la jurisprudence.</p>
+<p>Dans d’autres récits qui lui sont attribués, Aïcha se souvient encore de jouer avec ses poupées et avec ses petites camarades dans la maison du Prophète.<sup class="note-ref"><a href="#note-15">15</a></sup></p>
+<p>Malgré cela, aujourd’hui, certains auteurs musulmans contestent cet âge et cherchent, à partir d’autres éléments de chronologie, à montrer qu’Aïcha aurait été plus âgée. Et certains croyants peuvent simplement n’avoir jamais rencontré ces récits.<sup class="note-ref" id="ref-16"><a href="#note-16">16</a></sup></p>
+<p>Mais leur place dans la tradition sunnite est difficile à minimiser.</p>
+<p>Car tous les hadiths ne se valent pas.</p>
+<p>Les savants musulmans ont développé toute une discipline destinée à les examiner et à les classer.</p>
+<p>Certains furent jugés faibles : <em>da'if</em>.</p>
+<p>D’autres bons : <em>hasan</em>.</p>
+<p>Et au sommet : <em>sahih</em>.</p>
+<p class="beat">Authentique.</p>
+<p>C’est précisément le mot qui donne leur nom aux deux recueils que nous avons déjà rencontrés : le <em>Sahih al-Bukhari</em> et le <em>Sahih Muslim</em>.</p>
+<p>Les deux collections les plus autorisées de la tradition sunnite.</p>
+<p>Et toutes deux rapportent le mariage d’Aïcha.</p>
+<p>Toutes deux rapportent sa consommation lorsqu’elle avait neuf ans.<sup class="note-ref"><a href="#note-15">15</a></sup></p>
+<p>On peut contester ce récit. Certains musulmans le font aujourd’hui.</p>
+<p>Mais on ne peut pas simplement le traiter comme une tradition marginale ou douteuse.</p>
+<p>Il nous vient d’Aïcha.</p>
+<p>Il est conservé par Bukhari.</p>
+<p>Il est conservé par Muslim.</p>
+<p>Et la tradition qui les a placés au sommet de la Sunna l’a qualifié d’un mot très précis :</p>
+<p class="beat"><em>Sahih.</em><br>Authentique.</p>
+</section>
+
+<section class="section" id="etau">
+<h2>L’étau</h2>
+<p>Celui qui voudrait écarter le récit d’Aïcha peut encore se tourner vers l’autorité suprême de l’islam : le Coran.</p>
+<p>Que dit-il lui-même ?</p>
+<p>La réponse passe par une règle du divorce : l’<em>ʿidda</em>. Lorsqu’une femme divorce, elle doit dans certaines circonstances attendre avant de pouvoir se remarier. Le Coran fixe lui-même la durée de cette attente pour différentes catégories de femmes.<sup class="note-ref" id="ref-17"><a href="#note-17">17</a></sup></p>
+<p>Pour celles qui ont cessé d’avoir leurs règles, il prévoit trois mois. Puis il ajoute une seconde catégorie : celles qui n’ont pas menstrué. Pour elles aussi, trois mois.<sup class="note-ref" id="ref-18"><a href="#note-18">18</a></sup></p>
+<p>À ce stade, rien ne nous oblige encore à parler de relations sexuelles. Une période d’attente pourrait répondre à toutes sortes de considérations liées au mariage, au divorce ou à la famille.</p>
+<p>Mais un autre passage du Coran referme cette porte. Il précise que lorsqu’un homme divorce d’une femme avant que le mariage ait été consommé, aucune période d’attente n’est nécessaire.<sup class="note-ref" id="ref-19"><a href="#note-19">19</a></sup></p>
+<p>L’<em>ʿidda</em> dont nous venons de parler concerne donc bien, dans ce contexte, des mariages consommés. Et parmi les femmes auxquelles le Coran impose cette attente figurent celles qui n’ont pas menstrué.</p>
+<p>Les deux passages lus ensemble conduisent ainsi à une conclusion assez simple : le Coran envisage comme juridiquement possible le cas d’une épouse avec laquelle le mariage a été consommé alors qu’elle n’a pas encore eu ses règles.</p>
+<p>La conclusion la plus naturelle est celle d’une fille prépubère. Mais une autre porte reste encore entrouverte.</p>
+<p>Une femme adulte peut, pour des raisons médicales exceptionnelles, ne jamais avoir eu ses règles. Peut-être est-ce seulement ce cas que le texte envisage. Si l’on veut donner au Coran la lecture la plus généreuse possible, l’hypothèse mérite d’être considérée.</p>
+<p>Mais ce n’est pas ainsi que les grandes autorités classiques ont compris le passage.</p>
+<p>Les grands exégètes — al-Tabari, al-Qurtubi et Ibn Kathir (pour donner une idée de leur poids dans la tradition, on pourrait penser, pour un lecteur chrétien, à de grandes figures comme saint Augustin) — sont clairs : parmi « celles qui n’ont pas menstrué », il y a bien les petites filles, trop jeunes encore pour avoir leurs règles.<sup class="note-ref" id="ref-20"><a href="#note-20">20</a></sup></p>
+<p>L’interprétation médicale qui permettait encore de lire le verset autrement disparaît donc de l’exégèse classique.</p>
+<p>Et cette compréhension ne reste pas enfermée dans les commentaires du Coran. Elle passe dans le <em>fiqh</em> : la jurisprudence par laquelle les juristes musulmans traduisent la charia en règles concrètes. Des premiers siècles de l’islam jusqu’à aujourd’hui, on y retrouve le même rapprochement entre ces versets du Coran et l’exemple donné par le Prophète dans son mariage avec Aïcha.<sup class="note-ref" id="ref-21"><a href="#note-21">21</a></sup></p>
+<p>Bukhari lui-même le faisait déjà. Il place le récit du mariage d’Aïcha dans un chapitre consacré au mariage des jeunes enfants et l’introduit précisément par le verset coranique sur « celles qui n’ont pas menstrué ».<sup class="note-ref"><a href="#note-21">21</a></sup></p>
+<p>Et le rapprochement n’a pas disparu avec lui. Des avis juridiques sunnites contemporains continuent de présenter côte à côte le même verset et le même précédent prophétique.<sup class="note-ref" id="ref-22"><a href="#note-22">22</a></sup></p>
+<p>L’étau est alors complet.</p>
+<p>Le Coran fournit la catégorie juridique.</p>
+<p>Les grands exégètes nous disent qu’elle comprend les petites filles.</p>
+<p class="beat">Et la Sunna fournit l’exemple sur lequel les juristes, hier comme aujourd’hui, peuvent s’appuyer.</p>
+</section>
+
+<section class="section" id="poule">
+<h2>La poule et l’œuf</h2>
+<p>La partie précédente laisse pourtant une question étrange.</p>
+<p>Qui, du Coran ou de la Sunna, vient ici au secours de l’autre ?</p>
+<p>Dans la théologie sunnite, la réponse ne fait aucun doute. Le Coran est la parole de Dieu, l’autorité suprême de l’islam. La Sunna vient après.<sup class="note-ref" id="ref-23"><a href="#note-23">23</a></sup></p>
+<p>Sur le papier, la hiérarchie est donc parfaitement claire.</p>
+<p>Dans la pratique, elle l’est beaucoup moins.</p>
+<p>Car c’est la Sunna qui nous dit qui est Mahomet.</p>
+<p>C’est elle qui raconte sa vie, ses paroles, ses décisions et les circonstances dans lesquelles les révélations auraient été reçues.</p>
+<p>C’est elle encore qui fournit une grande partie des clés avec lesquelles le Coran est interprété.</p>
+<p>Et lorsque le Coran commande au croyant d’obéir au Prophète, c’est vers la Sunna qu’il faut se tourner pour savoir ce que le Prophète aurait effectivement dit ou fait.<sup class="note-ref" id="ref-24"><a href="#note-24">24</a></sup></p>
+<p>Le paradoxe apparaît alors.</p>
+<p>Le Coran est théologiquement supérieur à la Sunna. Mais c’est très souvent la Sunna qui lui donne son contexte, son interprétation et son application concrète.</p>
+<p>Sans elle, il reste bien un texte. Mais une grande partie de l’islam sunnite que nous reconnaissons — son Prophète, son histoire, son droit, ses pratiques — devient impossible à reconstruire.<sup class="note-ref" id="ref-25"><a href="#note-25">25</a></sup></p>
+<p class="beat">Et parfois, la Sunna ne se contente même pas d’expliquer ce que dit le Coran...</p>
+</section>
+
+<section class="section" id="muta">
+<h2>Mutʿa</h2>
+<p>Restons sur le mariage et revenons dans l’Irak contemporain.</p>
+<p>Le droit chiite jaʿfarite y reconnaît, comme forme d’union matrimoniale, le <em>mutʿa</em>.</p>
+<p>Le mot peut se traduire littéralement par « plaisir » ou « jouissance ». Le langage juridique préfère parler de « mariage temporaire ».</p>
+<p>En effet, le contrat fixe à l’avance sa durée — un an, un mois, un jour, voire une heure — ainsi que ce qui sera remis à la femme.<sup class="note-ref" id="ref-26"><a href="#note-26">26</a></sup></p>
+<p>Une telle forme d’échange porterait, dans bien des sociétés modernes, un autre nom que celui de mariage.</p>
+<p>Mais les chiites la maintiennent parce qu’ils lui trouvent un fondement dans le Coran lui-même : celui-ci parle des femmes dont les hommes ont tiré jouissance et ordonne de leur remettre ce qui leur est dû.<sup class="note-ref" id="ref-27"><a href="#note-27">27</a></sup></p>
+<p>Ce lien se retrouve également dans la tradition sunnite.<sup class="note-ref" id="ref-28"><a href="#note-28">28</a></sup></p>
+<p>Bukhari et Muslim nous rapportent encore que Mahomet partit en campagne militaire avec ses hommes, loin de leurs épouses.</p>
+<p class="beat">Mais la guerre n’abolit pas le désir.</p>
+<p>C’est dans ce contexte que les hadiths <em>sahih</em> rapportent que le Prophète autorisa le <em>mutʿa</em>.<sup class="note-ref" id="ref-29"><a href="#note-29">29</a></sup></p>
+<p>Pourtant, si la pratique existe encore aujourd’hui parmi les chiites d’Irak, elle a disparu du monde sunnite.</p>
+<p>Pourquoi ?</p>
+<p class="question"><strong>La Sunna est passée par là.</strong></p>
+</section>
+
+<section class="section" id="force">
+<h2>La force — et la limite — de la Sunna</h2>
+<p>Que s’est-il passé ?</p>
+<p>La réponse est simple.</p>
+<p>La même Tradition qui rapporte que Mahomet autorisa le <em>mutʿa</em> rapporte qu’il l’interdit ensuite, définitivement.<sup class="note-ref" id="ref-30"><a href="#note-30">30</a></sup></p>
+<p>Chez les sunnites, la permission disparut donc sans que le texte coranique disparaisse avec elle.</p>
+<p>Le verset est toujours là.</p>
+<p>Mais il ne produit plus la même règle.</p>
+<p>Voilà jusqu’où peut aller la Sunna.</p>
+<p>Elle ne se contente pas d’expliquer le Coran, de lui donner son contexte ou d’en préciser l’application.</p>
+<p>Elle peut aussi dire au croyant qu’une permission qu’il continue de lire dans le texte sacré ne vaut plus.</p>
+<p>Pour un lecteur moderne, il pourrait presque y avoir là quelque chose de rassurant.</p>
+<p>Une pratique qui ressemble fortement à une transaction sexuelle a pu être écartée.</p>
+<p>La Tradition a corrigé la pratique.</p>
+<p>Mais cette capacité de correction a une limite.</p>
+<p>Car la Sunna peut déclarer dépassée une permission antérieure.</p>
+<p>Aucune nouvelle Tradition prophétique ne viendra désormais déclarer dépassée la Sunna elle-même.</p>
+<p>Le Prophète ne parlera plus.</p>
+<p>Les grands recueils sont fixés depuis plus d’un millénaire.</p>
+<p>Et parmi les précédents qu’ils ont conservés se trouve celui que nous avons rencontré plus tôt.</p>
+<div class="triptych"><span>Aïcha.</span><span>Neuf ans.</span></div>
+<p>Le <em>mutʿa</em> rencontra, dans la Tradition, une interdiction ultérieure attribuée au Prophète.</p>
+<p>Le mariage consommé à neuf ans, lui, n’en rencontra aucune.</p>
+<p>Au contraire.</p>
+<p>C’est précisément l’exemple prophétique que la Tradition conserva.</p>
+<p>La Sunna peut donc fermer une porte ouverte auparavant.</p>
+<p>Elle peut même en ouvrir une que le Coran n’avait pas lui-même ouverte.</p>
+<p class="beat">Mais lorsqu’elle en laisse une ouverte, personne ne peut simplement écrire une nouvelle Sunna pour la refermer.</p>
+</section>
+
+<section class="section" id="reste">
+<h2>Ce qu’il reste</h2>
+<p>Si le précédent prophétique ne peut être effacé, il reste encore une possibilité.</p>
+<p>Le qualifier.</p>
+<p>L’encadrer.</p>
+<p>Limiter les circonstances dans lesquelles il peut être reproduit.</p>
+<p>C’est ici qu’apparaissent des mots comme « puberté », « maturité » ou « capacité ».</p>
+<p>Le premier peut rassurer.</p>
+<p>Pour un lecteur moderne, la puberté évoque naturellement une réalité biologique : le passage de l’enfance à l’adolescence.</p>
+<p>Mais ce n’est pas toujours ainsi que le droit religieux l’entend.</p>
+<p>Dans la jurisprudence jaʿfarite, une fille atteint l’âge des obligations religieuses à neuf années lunaires. Le même droit interdit les rapports sexuels avec une épouse avant cet âge.<sup class="note-ref" id="ref-31"><a href="#note-31">31</a></sup></p>
+<p>« Puberté » peut donc désigner ici une catégorie juridique fixée par le calendrier, et non simplement le développement biologique que le mot évoque dans le langage courant.</p>
+<p>Le terme adoucit l’image.</p>
+<p>Le chiffre, lui, reste neuf.</p>
+<p>Une autre protection consiste à invoquer la capacité physique.</p>
+<p>L’idée paraît d’abord restrictive : même lorsqu’un mariage est valide, les rapports doivent être différés si la fille n’est pas capable de les supporter sans dommage.<sup class="note-ref" id="ref-32"><a href="#note-32">32</a></sup></p>
+<p>Et il serait injuste de prétendre que la jurisprudence musulmane ne dispose d’aucun autre moyen de protection.</p>
+<p>Le préjudice, le bien-être de l’enfant, son intérêt, son éducation ou encore l’intérêt général ont fourni des arguments à des juristes, des autorités religieuses et des législateurs musulmans pour restreindre le mariage précoce. Dans de nombreux pays musulmans, l’âge légal a été relevé et la pratique fortement combattue.<sup class="note-ref" id="ref-33"><a href="#note-33">33</a></sup></p>
+<p>Ces protections sont réelles.</p>
+<p>Elles ont protégé des enfants.</p>
+<p>Mais elles rencontrent deux difficultés.</p>
+<p>La première est immédiate.</p>
+<p>Dès lors que la protection repose sur la « capacité », la question n’est plus simplement : est-ce une enfant ?</p>
+<p class="question"><strong>Elle devient : son corps peut-il supporter le rapport sexuel ?</strong></p>
+<p>Qu’une telle question puisse devenir un critère juridique devrait déjà nous arrêter.</p>
+<p>Et contrairement à un âge fixe, la capacité peut se déplacer.</p>
+<p>Le Yémen en donne un exemple brutal. Après l’abolition de son ancien âge minimum de mariage, des filles purent être mariées dès huit ans ; la protection restante contre les rapports sexuels reposait sur des notions de puberté et de capacité physique.<sup class="note-ref" id="ref-34"><a href="#note-34">34</a></sup></p>
+<p>Un seuil, même terriblement bas, reste un seuil.</p>
+<p>La capacité peut descendre plus bas encore.</p>
+<p>Mais il existe une seconde difficulté, plus profonde.</p>
+<p>Toutes ces protections contournent le précédent.</p>
+<p>Elles ne le suppriment pas.</p>
+<p>Une société peut relever l’âge du mariage.</p>
+<p>Un juge peut invoquer le bien-être de l’enfant.</p>
+<p>Un législateur peut imposer dix-huit ans.</p>
+<p>Et cela peut fonctionner pendant des décennies.</p>
+<p>L’Irak lui-même vient de nous le montrer.</p>
+<p>Mais si la réforme ne peut jamais dire que l’exemple prophétique était lui-même moralement inadmissible, la route qui y conduit demeure.</p>
+<p>Les conditions peuvent changer.</p>
+<p>La protection peut être affaiblie.</p>
+<p>La vieille règle peut retrouver une porte d’entrée.</p>
+<p>Car derrière « puberté », « maturité » et « capacité » demeure toujours ce que ces catégories cherchent à contenir sans pouvoir l’effacer.</p>
+<div class="triptych"><span>Le Prophète.</span><span>Aïcha.</span><span>Neuf ans.</span></div>
+</section>
+
+<section class="section" id="gambit">
+<h2>Le dernier gambit</h2>
+<p>Il reste pourtant une dernière porte de sortie.</p>
+<p class="beat">Et si le récit d’Aïcha était faux ?</p>
+<p>Après tout, Bukhari et Muslim ne sont pas des témoins.</p>
+<p>Ils naissent près de deux siècles après Mahomet et recueillent des récits transmis de génération en génération.</p>
+<p><em>Sahih</em> signifie que ces récits ont satisfait aux critères d’authentification développés par la tradition musulmane.</p>
+<p>Ce n’est pas la même chose que démontrer, par les méthodes de l’histoire moderne, que les événements racontés ont réellement eu lieu.</p>
+<p>Certains réformistes musulmans empruntent aujourd’hui précisément cette voie.</p>
+<p>Aïcha n’aurait pas eu six ans.</p>
+<p>Elle n’en aurait pas eu neuf lors de la consommation du mariage.</p>
+<p>Les chronologies auraient été mal reconstruites. Le récit transmis par Bukhari et Muslim serait simplement historiquement erroné.</p>
+<p>C’est possible.</p>
+<p>Mais la critique historique possède une propriété gênante.</p>
+<p class="beat">Elle ne sait pas s’arrêter là où nous le souhaiterions.</p>
+<p>Si l’on peut demander du récit d’Aïcha : quand apparaît-il réellement ? comment sa chaîne de transmission s’est-elle formée ? que pouvons-nous établir indépendamment de ce que les transmetteurs affirment ? — alors les mêmes questions doivent pouvoir être posées au reste.</p>
+<p>Aux autres paroles attribuées à Mahomet.</p>
+<p>À ses décisions.</p>
+<p>À sa biographie.</p>
+<p>Aux circonstances des révélations.</p>
+<p>Aux milliers de récits qui nous disent ce qu’il aurait permis, interdit, recommandé ou accompli.</p>
+<p>Autrement dit, l’outil qui permet de retirer Aïcha à neuf ans ne s’arrête pas à Aïcha.</p>
+<p>Il commence à travailler sur l’édifice tout entier.</p>
+<p>Et le prix devient alors considérable.</p>
+<p>Car nous l’avons déjà vu : sans la Tradition, il reste bien le Coran. Mais une grande partie de l’islam sunnite que nous reconnaissons — son Prophète, son histoire, ses pratiques et son droit — devient impossible à reconstruire.</p>
+<p>On peut donc sauver le Prophète d’un récit embarrassant.</p>
+<p>Mais on le fait en introduisant une méthode capable de fragiliser les sources qui nous disent qui est le Prophète.</p>
+<p>C’est ici qu’apparaît une autre illusion, particulièrement facile à entretenir en Occident.</p>
+<p>Un intellectuel musulman réformiste peut être invité sur un plateau de télévision à Londres, Paris ou New York.</p>
+<p>Il peut expliquer avec éloquence que l’islam véritable n’autorise pas le mariage des enfants, que certains hadiths doivent être réexaminés, que la Tradition doit être relue à la lumière de son contexte historique.</p>
+<p>Il peut être parfaitement sincère.</p>
+<p class="beat">Mais la visibilité n’est pas l’autorité.</p>
+<p>Et un visage familier des médias occidentaux ne devient pas, pour cette raison, une voix capable de modifier les critères par lesquels l’orthodoxie détermine ce qui appartient à la Sunna.</p>
+<p>La véritable question est ailleurs : quelle place cette méthode peut-elle prendre dans le débat religieux là où cette Tradition est enseignée, reproduite et appliquée ?</p>
+<p>L’histoire fournit ici quelques avertissements.</p>
+<p>Dans plusieurs sociétés musulmanes, des penseurs ayant voulu soumettre les textes religieux à des lectures historiques beaucoup plus radicales ont rencontré non seulement la contradiction intellectuelle, mais la censure, l’accusation d’apostasie, la justice, l’exil ou la menace physique.<sup class="note-ref" id="ref-35"><a href="#note-35">35</a></sup></p>
+<p>Le problème n’est donc pas que les réformistes n’existent pas.</p>
+<p>Il est de confondre leur existence avec leur capacité à déplacer le centre de gravité de l’autorité religieuse.</p>
+<p>Et cette difficulté devient peut-être plus compréhensible lorsqu’on mesure ce qui est en jeu.</p>
+<p>Yasir Qadhi occupe à cet égard une position presque idéale. Formé à Médine dans les sciences islamiques puis dans l’université occidentale, il connaît les deux systèmes de l’intérieur.</p>
+<p>Interrogé récemment sur le hadith, il résuma le fossé d’une formule saisissante :</p>
+<blockquote class="pullquote">« Personne, dans le monde universitaire, ne valide la science sunnite musulmane du hadith. Personne. Elle est considérée comme totalement discréditée. Je ne fais que constater les faits. »<sup class="note-ref" id="ref-36"><a href="#note-36">36</a></sup><cite>Yasir Qadhi — sur le regard de l’académie occidentale</cite></blockquote>
+<p>Cela ne signifie pas que les historiens pensent que tous les hadiths sont faux.</p>
+<p>Cela signifie quelque chose de plus précis — et peut-être de plus dangereux pour l’édifice traditionnel : la certification <em>sahih</em> ne constitue pas, pour l’historien, la preuve que Mahomet a réellement dit ou fait ce qu’on lui attribue.</p>
+<p>Voilà l’impasse.</p>
+<p>À l’intérieur du système religieux, la Sunna est trop importante pour être abandonnée.</p>
+<p>Soumise sans restriction à la critique historique, elle est trop fragile pour conserver automatiquement chacune de ses certitudes.</p>
+<p>Il est difficile de ne pas voir dans cette tension une partie de l’extrême sensibilité qui entoure la critique du Prophète et de sa Tradition.</p>
+<p>Car autoriser pleinement la question n’offre aucune garantie que la réponse s’arrêtera au hadith que l’on souhaitait faire disparaître.</p>
+<p>Le réformiste peut vouloir retirer neuf ans.</p>
+<p class="beat">La méthode, elle, demande le droit d’examiner tout le reste.</p>
+</section>
+
+<section class="section" id="appris">
+<h2>Ce que nous avons appris</h2>
+<p>Nous avons suivi un seul chiffre.</p>
+<span class="nine">Neuf.</span>
+<p>Il nous a conduits d’une fillette à Médine aux tribunaux de l’Irak et de l’Afghanistan.</p>
+<p>Du Coran aux hadiths.</p>
+<p>De la jurisprudence médiévale aux lois du XXIe siècle.</p>
+<p>Et cette histoire se suffit à elle-même.</p>
+<p>Le mariage des enfants n’a pas besoin de servir une autre démonstration pour mériter d’être regardé en face.</p>
+<p>Mais en cherchant à comprendre comment un chiffre aussi extraordinaire pouvait traverser treize siècles et revenir jusque dans le droit contemporain, nous avons découvert autre chose.</p>
+<p>Nous avons découvert pourquoi il ne suffisait pas d’ouvrir le Coran.</p>
+<p>Il fallait rencontrer Aïcha.</p>
+<p>Il fallait lire Bukhari et Muslim.</p>
+<p class="beat">Et ce détour n’en était pas un.</p>
+<p>Pour un lecteur occidental, le parallèle avec le christianisme permet peut-être de comprendre pourquoi.</p>
+<p>Paul n’avait pas accompagné Jésus sur les routes de Galilée.</p>
+<p>Marc ne faisait pas partie des Douze.<sup class="note-ref"><a href="#note-10">10</a></sup></p>
+<p>Et pourtant, retirez Paul et Marc du christianisme que l’histoire nous a transmis, et vous n’avez pas simplement retiré quelques commentaires autour de Jésus.</p>
+<p>Vous avez retiré une partie des sources par lesquelles le christianisme raconte ses origines, comprend son message et sait qui il est.</p>
+<p>La comparaison n’est pas exacte.</p>
+<p>Mais elle permet de corriger une erreur très répandue.</p>
+<p>On peut croire connaître l’islam parce qu’on a lu le Coran.</p>
+<p>Comme on pourrait croire connaître le christianisme après avoir isolé quelques paroles de Jésus et jeté Paul, Marc et les premières traditions de l’Église.</p>
+<p>Bukhari et Muslim ne sont pas simplement autour de l’islam ; ils en sont, sinon les auteurs, du moins les éditeurs.</p>
+<p>Car ils ne nous donnent pas seulement une interprétation de Mahomet.</p>
+<p class="beat">Ils nous donnent Mahomet.</p>
+<p>La question n’est donc pas seulement :</p>
+<p class="question"><strong>Que dit le Coran ?</strong></p>
+<p>Elle est aussi :</p>
+<p class="question"><strong>Qui est le Prophète auquel le croyant doit obéir et dont il doit suivre l’exemple ?</strong></p>
+<p>Et pour répondre à cette question, il faut fermer le Coran et laisser parler Bukhari, Muslim et Aïcha.</p>
+<p>On ne peut pas les retirer comme on retirerait des commentateurs devenus encombrants.</p>
+<p>Car ils ne commentent pas simplement un Prophète que nous connaîtrions déjà par ailleurs.</p>
+<p>Ils font partie des sources qui nous le donnent.</p>
+<p>C’est aussi pourquoi tant de discussions modernes tournent à vide.</p>
+<p>On oppose une interprétation à une autre.</p>
+<p>Un verset à un autre.</p>
+<p>Un intellectuel réformiste à un religieux conservateur.</p>
+<p>Mais si l’un conserve le Prophète transmis par la Sunna et que l’autre doit progressivement écarter les traditions qui rendent ce Prophète incompatible avec ses conclusions modernes, ils ne sont plus simplement en désaccord sur l’interprétation du même matériau.</p>
+<p>Ils commencent à parler de deux choses différentes.</p>
+<p>Et c’est peut-être cela qu’il faut comprendre avant toute discussion sérieuse sur l’islam.</p>
+<p>Lire le Coran est indispensable.</p>
+<p>Mais cela ne suffit pas.</p>
+<p>Il faut savoir qui est Aïcha.</p>
+<p>Il faut savoir qui sont Bukhari et Muslim.</p>
+<p>Il faut savoir ce que la Sunna fait.</p>
+<p class="beat">Sans cela, on risque de discuter pendant des heures de ce que l’islam pourrait être, sans reconnaître ce qu’il est.</p>
+</section>
+
+<section class="section" id="jaccuse">
+<h2>J’accuse</h2>
+<p>Mais avant d’aller plus loin, revenons à ce qui nous a conduits jusqu’ici.</p>
+<div class="triptych"><span>Aïcha.</span><span>Neuf ans.</span></div>
+<p>Un homme de plus de cinquante ans consommant son mariage avec une enfant.</p>
+<p>Voilà le fait que la Tradition nous demande de regarder.</p>
+<p>Et voilà celui qu’il serait trop facile de perdre derrière les discussions sur le droit, l’exégèse, la transmission ou la réforme.</p>
+<p>Neuf ans reste neuf ans.</p>
+<p class="question"><strong>Une enfant reste une enfant.</strong></p>
+<p>C’est ici que j’accuse.</p>
+<p>J’accuse une orthodoxie qui peut encadrer ce précédent, le contextualiser, en limiter l’application — mais qui ne peut jamais simplement dire qu’il était moralement inadmissible.</p>
+<p>Parce qu’il est attribué au Prophète.</p>
+<p>Parce que le Prophète est l’exemple.</p>
+<p>J’accuse ceux qui, face à cette difficulté, font disparaître la Sunna derrière le Coran.</p>
+<p>Ceux qui proposent une interprétation moderne de l’islam sans dire ce qu’il faut écarter de Bukhari, de Muslim ou de la Tradition pour y parvenir.</p>
+<p>Et j’accuse ceux qui connaissent cette difficulté, mais préfèrent détourner les yeux.</p>
+<p>Par prudence.</p>
+<p>Par confort.</p>
+<p>Par peur de la polémique.</p>
+<p>Il ne s’agit pas de chercher l’offense.</p>
+<p>Il s’agit de refuser l’aveuglement.</p>
+<p>Car quelle que soit la leçon plus vaste que nous avons tirée de ce chiffre, elle ne doit jamais devenir une manière d’oublier ce qu’il désigne.</p>
+<span class="nine">Neuf.</span>
+<p class="beat">L’âge d’une enfant.</p>
+</section>
+
+<div class="endmark" aria-hidden="true">◆</div>
+</article>
+</div>
+
+<section class="notes-wrap" id="notes">
+<div class="notes">
+<h2>Notes</h2>
+<div class="notes-grid">
+<p class="note" id="note-1"><span class="num">1.</span> <em>Iraq Personal Status Law No. 188 (1959).</em> La loi de 1959 fixe normalement l’âge du mariage à dix-huit ans, avec possibilité d’autorisation judiciaire à partir de quinze ans. Human Rights Watch décrit cette loi, au moment de son adoption, comme l’une des législations familiales les plus progressistes de la région. Voir notamment Human Rights Watch, <em>Iraq’s Amended Personal Status Law Could Make 9-Year-Olds Brides</em>, 19 septembre 2024. <a class="back" href="#ref-1">↩</a></p>
+<p class="note" id="note-2"><span class="num">2.</span> Human Rights Watch, <em>Iraq: Personal Status Law Amendment Sets Back Women’s Rights</em>, 10 mars 2025. La version entrée en vigueur en février 2025 conserva les limites d’âge existantes après la controverse suscitée par le projet de réforme. <a class="back" href="#ref-2">↩</a></p>
+<p class="note" id="note-3"><span class="num">3.</span> Library of Congress, <em>Iraq: House of Representatives Approves Amendments to Law on Personal Status</em>, 14 février 2025 ; Iraqi Supreme Judicial Council, <em>The New Direction of Iraqi Personal Status Law</em>, 19 mars 2025. La réforme permet qu’au moment de l’enregistrement du mariage devant le tribunal du statut personnel, le droit chiite jaʿfarite soit choisi comme droit applicable aux affaires familiales. Les tribunaux du statut personnel restent les juridictions compétentes ; ils peuvent alors appliquer ce droit religieux plutôt que les seules dispositions de la loi de 1959. <a class="back" href="#ref-3">↩</a></p>
+<p class="note" id="note-4"><span class="num">4.</span> Human Rights Watch, <em>Marriage Without Safeguards: The Consequences of Iraq’s Personal Status Code</em>, 24 février 2026 ; Iraqi Supreme Judicial Council, Ali Abdul-Yemmah Jaafar, <em>Puberty and Maturity in Islamic Law and Civil Legislation</em>, 30 novembre 2025. Le code adopté en 2025 renvoie au critère religieux de la « puberté » ; dans la jurisprudence chiite jaʿfarite classique, une fille peut être juridiquement considérée comme ayant atteint ce seuil à neuf années lunaires. <a class="back" href="#ref-4">↩</a></p>
+<p class="note" id="note-5"><span class="num">5.</span> UK Home Office, <em>Country Policy and Information Note: Unaccompanied Children, Afghanistan</em>, mai 2026, § 14.2.4, citant Rawadari. Le rapport documente le cas, en juin 2025, d’une fillette de sept ans donnée par son père à un homme de plus de cinquante ans en règlement d’une dette. Après réaction publique, l’affaire fut portée devant un tribunal taliban, qui décida que l’enfant devait être remise à cet homme lorsqu’elle atteindrait neuf ans. Un reportage contemporain d’Amu TV donne des âges légèrement différents — six ans pour l’enfant et quarante-cinq ans pour l’homme — mais rapporte la même décision concernant l’âge de neuf ans. <a class="back" href="#ref-5">↩</a></p>
+<p class="note" id="note-6"><span class="num">6.</span> U.S. Department of State, <em>2023 Report on International Religious Freedom: Afghanistan</em>. Les Taliban déclarent que la jurisprudence hanafite sunnite constitue la base de leur système juridique. <a class="back" href="#ref-6">↩</a></p>
+<p class="note" id="note-7"><span class="num">7.</span> Dans la jurisprudence chiite jaʿfarite, le code juridique du Grand Ayatollah Ali al-Sistani interdit la pénétration d’une épouse avant l’accomplissement de neuf années lunaires. Dans le fiqh sunnite, le seuil n’est pas uniformément fixé à neuf ans. La doctrine hanafite classique, notamment telle qu’exposée par Ibn ʿAbidin dans <em>Radd al-Muhtar</em>, retient plutôt la capacité physique de la fille : si elle est jugée capable de supporter le rapport sans dommage, la consommation peut être permise même avant la puberté ; si elle ne l’est pas, elle doit être différée même après la puberté. Des juristes sunnites ont également retenu neuf ans comme seuil, notamment dans certaines positions hanbalites. Voir Ali al-Sistani, <em>Islamic Laws</em>, règle 2428 ; Ibn ʿAbidin, <em>Radd al-Muhtar</em> ; synthèse hanafite contemporaine sur AskImam/IslamQA.org, « What is the minimum age for a girl for her to consumate her marriage with her husband? ». <a class="back" href="#ref-7">↩</a></p>
+<p class="note" id="note-8"><span class="num">8.</span> Pew Research Center estime que les sunnites représentent environ 87 à 90 % des musulmans dans le monde, contre environ 10 à 13 % pour les chiites. Voir notamment <em>The Global Religious Landscape: Muslims</em>, 18 décembre 2012. <a class="back" href="#ref-8">↩</a></p>
+<p class="note" id="note-9"><span class="num">9.</span> Dans la doctrine islamique classique, le Coran est tenu pour la parole même de Dieu révélée à Mahomet. La comparaison avec les tables de la Loi ou les « lettres rouges » du Nouveau Testament est ici uniquement pédagogique : contrairement à celles-ci, le Coran contient aussi récits, lois, exhortations et polémiques, mais l’ensemble est présenté comme discours divin et non comme narration humaine. <a class="back" href="#ref-9">↩</a></p>
+<p class="note" id="note-10"><span class="num">10.</span> Les analogies chrétiennes employées ici sont pédagogiques : elles portent sur le rôle de transmission et le poids religieux, non sur une équivalence de statut, de chronologie ou de méthode de composition. Paul ne fut pas un compagnon de Jésus durant son ministère ; ses propres lettres situent son expérience du Christ après la résurrection (1 Cor 15:8 ; Gal 1:15–18). Marc ne figure pas parmi les Douze dans les listes évangéliques (Marc 3:16–19 ; Matthieu 10:2–4 ; Luc 6:13–16). Le <em>Sahih</em> de Bukhari est décrit par l’Oxford Centre for Islamic Studies comme, après le Coran, le livre le plus largement révéré de l’islam ; les recueils de Bukhari et Muslim ont acquis ensemble un statut canonique au cœur de la tradition sunnite. Bukhari vécut de 810 à 870 ; Muslim naquit entre environ 817 et 821 et mourut en 875. Voir Ghassan Abdul-Jabbar, <em>Bukhari</em>, Oxford Centre for Islamic Studies ; Jonathan A. C. Brown, « Criticism of the Proto-Hadith Canon: Al-Daraqutni’s Adjustment of the Sahihayn », <em>Journal of Islamic Studies</em> 15/1 (2004) ; <em>Encyclopedia of Islam and the Muslim World</em>, « Muslim Ibn al-Hajjaj ». <a class="back" href="#ref-10">↩</a></p>
+<p class="note" id="note-11"><span class="num">11.</span> Aïcha, épouse de Mahomet et fille d’Abu Bakr, est l’une des principales autorités auxquelles remontent les traditions sur les paroles et les comportements du Prophète ; Oxford Bibliographies la décrit comme l’une des principales transmettrices de hadith et souligne que davantage de traditions concernant Mahomet remontent à elle qu’à toute autre femme. Une littérature classique entière est consacrée à ses corrections de récits attribués à d’autres Compagnons. Voir Mary Thurlkill, « ʿA’isha », <em>Oxford Bibliographies in Islamic Studies</em> ; Sofia Rehman, <em>Gendering the Hadith Tradition: Recentring the Authority of Aisha, Mother of the Believers</em>, Oxford University Press, 2024. <a class="back" href="#ref-11">↩</a></p>
+<p class="note" id="note-12"><span class="num">12.</span> <em>Sahih al-Bukhari</em> 3. Le récit de la première révélation dans la grotte de Hira, du retour de Mahomet auprès de Khadija et de leur visite à Waraqa ibn Nawfal est transmis par Aïcha. Waraqa y est présenté comme le cousin chrétien de Khadija, connaissant l’Évangile, et identifie le messager rencontré par Mahomet à celui envoyé à Moïse. Pour Khadija comme riche commerçante, veuve, première épouse de Mahomet et sa seule épouse pendant près de vingt-cinq ans, voir également Sean W. Anthony, « The Conversion of Khadīja bt. Khuwaylid », dans <em>Conversion to Islam in the Premodern Age: A Sourcebook</em> ; Shadaab Rahemtulla et Sara Ababneh, « Reclaiming Khadija’s and Muhammad’s marriage as an Islamic paradigm », 2021. <a class="back" href="#ref-12">↩</a></p>
+<p class="note" id="note-13"><span class="num">13.</span> <em>Sahih al-Bukhari</em> 7012 ; <em>Sahih Muslim</em> 2438a. Dans les deux recueils, Aïcha rapporte que Mahomet lui dit l’avoir vue en rêve avant leur mariage, portée par un ange dans une étoffe de soie. Les versions diffèrent légèrement sur le nombre de nuits, mais toutes deux se terminent sur l’idée que, si cette vision venait de Dieu, elle s’accomplirait. <a class="back" href="#ref-13">↩</a></p>
+<p class="note" id="note-14"><span class="num">14.</span> Mary Thurlkill, « ʿA’isha », <em>Oxford Bibliographies in Islamic Studies</em>, Oxford University Press. Aïcha y est décrite comme l’une des principales transmettrices des comportements et enseignements attribués à Mahomet ; davantage de hadiths sur ceux-ci remontent à elle qu’à aucune autre femme. <a class="back" href="#ref-14">↩</a></p>
+<p class="note" id="note-15"><span class="num">15.</span> <em>Sahih al-Bukhari</em> 5133 et 5134 rapportent, sur l’autorité d’Aïcha, que Mahomet l’épousa à six ans et consomma le mariage lorsqu’elle en eut neuf. <em>Sahih Muslim</em> 1422a, 1422b et 1422d donnent également six ans au mariage et neuf ans lorsqu’elle fut conduite chez Mahomet ; 1422c donne sept ans pour le mariage mais toujours neuf ans lorsqu’elle lui fut conduite, en précisant que ses poupées étaient avec elle. Voir aussi <em>Sahih al-Bukhari</em> 6130, où Aïcha se souvient avoir joué avec ses poupées et ses petites camarades en présence de Mahomet. <a class="back" href="#ref-15">↩</a></p>
+<p class="note" id="note-16"><span class="num">16.</span> La classification traditionnelle du hadith distingue notamment les récits <em>da'if</em> (« faibles »), <em>hasan</em> (« bons ») et <em>sahih</em> (« authentiques » ou « sains »), selon des critères portant entre autres sur la continuité de la chaîne de transmission et la fiabilité de ses transmetteurs. Les recueils de Bukhari et Muslim ont acquis le statut de collections les plus autorisées du hadith sunnite. Des auteurs musulmans contemporains ont toutefois contesté l’âge traditionnel d’Aïcha et proposé des reconstructions la faisant plus âgée ; voir, par exemple, les débats contemporains présentés par Yaqeen Institute autour de la position de Salah al-Din al-Idlibi. Cela ne signifie pas que tous les musulmans connaissent ou acceptent le récit de six et neuf ans. <a class="back" href="#ref-16">↩</a></p>
+<p class="note" id="note-17"><span class="num">17.</span> Coran 2:228 présente l’<em>ʿidda</em> des femmes divorcées et interdit notamment de dissimuler « ce que Dieu a créé dans leurs ventres », ce qui montre que la grossesse et la clarté de la filiation font partie des fonctions évidentes de cette période d’attente. La jurisprudence islamique lui attribue aussi d’autres fonctions. <a class="back" href="#ref-17">↩</a></p>
+<p class="note" id="note-18"><span class="num">18.</span> Coran 65:4 fixe à trois mois la période d’attente des femmes qui ont cessé de menstruer et ajoute la même durée pour « celles qui n’ont pas menstrué » (<em>wa-l-lāʾī lam yaḥiḍna</em>). Le verset traite séparément les femmes enceintes, dont l’attente prend fin à l’accouchement. <a class="back" href="#ref-18">↩</a></p>
+<p class="note" id="note-19"><span class="num">19.</span> Coran 33:49 dispose qu’aucune période d’attente n’est due lorsqu’une femme est divorcée avant que son mari ne l’ait « touchée ». L’exégèse et la jurisprudence classiques comprennent ici le « toucher » comme la consommation sexuelle du mariage. La combinaison de 33:49 et 65:4 est donc ce qui rend pertinente, pour le présent raisonnement, la catégorie des épouses n’ayant pas menstrué dans le cadre d’un mariage consommé. <a class="back" href="#ref-19">↩</a></p>
+<p class="note" id="note-20"><span class="num">20.</span> Al-Tabari, <em>Tafsir</em>, commentaire de Coran 65:4, comprend « celles qui n’ont pas menstrué » comme les jeunes filles qui ne menstruent pas en raison de leur jeune âge et évoque leur divorce après consommation. Ibn Kathir, dans son commentaire du même verset, parle également des jeunes filles n’ayant pas encore atteint l’âge des menstruations. Al-Qurtubi rapporte lui aussi les <em>ṣighār</em>, les jeunes filles, parmi les catégories visées par le passage. L’analogie avec saint Augustin dans le corps du texte vise seulement à donner au lecteur occidental une idée de leur poids dans la tradition exégétique ; elle n’implique pas une équivalence exacte de fonction ou de statut. <a class="back" href="#ref-20">↩</a></p>
+<p class="note" id="note-21"><span class="num">21.</span> <em>Sahih al-Bukhari</em>, livre du mariage, chapitre « Giving one’s young children in marriage », immédiatement avant le hadith 5133. Le titre développé du chapitre cite Coran 65:4 — « celles qui n’ont pas menstrué » — et précise que Dieu « a fixé leur période d’attente à trois mois avant la puberté », puis Bukhari rapporte le récit d’Aïcha, six ans au mariage et neuf ans lorsqu’elle fut conduite chez Mahomet. Cette juxtaposition constitue un exemple particulièrement explicite du rapprochement entre le verset et le précédent prophétique dans la tradition juridique ancienne. <a class="back" href="#ref-21">↩</a></p>
+<p class="note" id="note-22"><span class="num">22.</span> Le même rapprochement se retrouve dans des avis juridiques sunnites contemporains. Voir, à titre d’exemple, Islam Question &amp; Answer, <em>Marriage before Puberty in Islam</em> (réponse 12708) et <em>On acting; and the ruling on marrying young girls</em> (réponse 22442) : les deux textes invoquent Coran 65:4 comme concernant les filles trop jeunes pour menstruer puis citent le mariage d’Aïcha et sa consommation à neuf ans. Une autre réponse du même corpus, <em>Ruling on marrying young women</em> (réponse 1493), reproduit également le rapprochement entre le chapitre de Bukhari, 65:4 et le récit d’Aïcha. Ces exemples attestent la persistance contemporaine du raisonnement ; ils ne prétendent pas résumer à eux seuls toute la diversité du droit musulman actuel. <a class="back" href="#ref-22">↩</a></p>
+<p class="note" id="note-23"><span class="num">23.</span> Dans la doctrine sunnite classique, le Coran constitue la première source d’autorité et est tenu pour la parole de Dieu. L’orthodoxie sunnite a finalement affirmé son caractère incréé, contre la doctrine muʿtazilite du Coran créé. Le Coran affirme par ailleurs à propos du « Rappel » : « C’est Nous qui l’avons fait descendre et c’est Nous qui en sommes gardien » (15:9), verset traditionnellement compris comme une promesse divine de préservation du texte. <a class="back" href="#ref-23">↩</a></p>
+<p class="note" id="note-24"><span class="num">24.</span> Voir notamment Coran 4:59 : « Obéissez à Dieu et obéissez au Messager » et, en cas de désaccord, « renvoyez[-le] à Dieu et au Messager ». L’exégèse classique comprend le renvoi au Messager après sa mort comme un renvoi à sa Sunna ; le <em>Tafsir al-Jalalayn</em>, par exemple, l’explicite ainsi. <a class="back" href="#ref-24">↩</a></p>
+<p class="note" id="note-25"><span class="num">25.</span> Cette proposition ne signifie pas que le Coran serait linguistiquement incompréhensible sans la Sunna. Elle vise le rôle historique de la Tradition dans la reconstruction de la biographie de Mahomet, du contexte des révélations, de nombreuses pratiques rituelles et d’une grande partie du droit et de l’exégèse sunnites. Dans la théorie juridique classique, le Coran occupe formellement le premier rang parmi les sources, mais la Sunna constitue avec lui la base essentielle à partir de laquelle les normes sont dérivées. <a class="back" href="#ref-25">↩</a></p>
+<p class="note" id="note-26"><span class="num">26.</span> Ali al-Sistani, <em>Lois islamiques</em>, « Le Mariage », introduction et art. 755. Le mariage à durée déterminée (<em>mutʿa</em>) y est présenté comme une forme de mariage dont la durée est fixée à l’avance ; le bureau de Sistani donne comme exemples une heure, un jour, un mois, un an ou davantage. L’article 755 précise que la durée et le montant de la dot doivent être fixés avant la formule du contrat. <a class="back" href="#ref-26">↩</a></p>
+<p class="note" id="note-27"><span class="num">27.</span> Coran 4:24 : le passage emploie <em>istamtaʿtum</em>, de la même racine arabe m-t-ʿ que <em>mutʿa</em>, à propos des femmes dont les hommes ont tiré jouissance, puis ordonne de leur remettre ce qui leur est dû. La tradition chiite duodécimaine lit ce passage comme le fondement coranique du mariage temporaire ; voir notamment al-Tabataba’i, <em>al-Mizan</em>, commentaire de Coran 4:24. <a class="back" href="#ref-27">↩</a></p>
+<p class="note" id="note-28"><span class="num">28.</span> Ibn Kathir, <em>Tafsir</em>, commentaire de Coran 4:24. Dans son examen du passage, il rapporte de Mujahid que celui-ci fut révélé au sujet du mariage de <em>mutʿa</em> et mentionne également plusieurs traditions anciennes associant ce verset au mariage temporaire. <a class="back" href="#ref-28">↩</a></p>
+<p class="note" id="note-29"><span class="num">29.</span> <em>Sahih al-Bukhari</em> 5075 ; <em>Sahih Muslim</em> 1404a. Abdallah ibn Masʿud rapporte que les Compagnons étaient en campagne avec Mahomet sans leurs femmes, qu’ils envisagèrent la castration et que Mahomet la leur interdit avant de leur permettre de contracter avec des femmes un mariage temporaire pour une durée déterminée, en leur donnant notamment un vêtement. <a class="back" href="#ref-29">↩</a></p>
+<p class="note" id="note-30"><span class="num">30.</span> <em>Sahih Muslim</em> 1406d, 1406l et traditions parallèles de Sabra al-Juhani. Mahomet y est présenté comme rappelant qu’il avait auparavant permis le mariage temporaire avant d’annoncer son interdiction « jusqu’au Jour de la Résurrection ». Dans l’organisation du <em>Sahih Muslim</em>, ces récits figurent dans le chapitre consacré au mariage temporaire, à sa permission puis à son abrogation. <a class="back" href="#ref-30">↩</a></p>
+<p class="note" id="note-31"><span class="num">31.</span> Dans la jurisprudence jaʿfarite contemporaine du Grand Ayatollah Ali al-Sistani, une fille atteint l’âge des obligations religieuses à l’accomplissement de neuf années lunaires. Le même corpus juridique interdit la pénétration avec une épouse n’ayant pas encore accompli neuf années lunaires. Voir Ali al-Sistani, <em>Islamic Laws</em>, règles relatives au <em>taklīf</em> et règle 2428. <a class="back" href="#ref-31">↩</a></p>
+<p class="note" id="note-32"><span class="num">32.</span> Dans le fiqh sunnite, certaines formulations classiques, notamment hanafites, lient la consommation du mariage à la capacité physique de la jeune épouse à supporter le rapport sans dommage plutôt qu’à un âge numérique uniforme. Voir notamment Ibn ʿAbidin, <em>Radd al-Muhtar</em> ; voir aussi la note 7 ci-dessus pour les distinctions entre écoles. <a class="back" href="#ref-32">↩</a></p>
+<p class="note" id="note-33"><span class="num">33.</span> Les systèmes juridiques de nombreux pays à majorité musulmane ont relevé l’âge minimum du mariage et mobilisé des considérations de protection de l’enfant, de préjudice et d’intérêt général pour restreindre les mariages précoces. L’UNICEF relève notamment la généralisation d’un âge légal de dix-huit ans dans une grande partie du monde arabe, malgré la persistance d’exceptions judiciaires dans plusieurs pays. Voir UNICEF, travaux régionaux sur le mariage des enfants au Moyen-Orient et en Afrique du Nord. <a class="back" href="#ref-33">↩</a></p>
+<p class="note" id="note-34"><span class="num">34.</span> Human Rights Watch, <em>“How Come You Allow Little Girls to Get Married?”: Child Marriage in Yemen</em>, 7 décembre 2011. Le Yémen abolit en 1999 son ancien âge minimum de quinze ans ; le rapport documente des mariages de filles dès huit ans et décrit un système dans lequel l’absence d’âge minimum numérique laissait notamment la question des rapports sexuels dépendre de notions de puberté et de capacité physique, protections qui ne suffisaient pas toujours à empêcher des rapports forcés avant la puberté. <a class="back" href="#ref-34">↩</a></p>
+<p class="note" id="note-35"><span class="num">35.</span> Le cas de Nasr Hamid Abu Zayd constitue un exemple particulièrement documenté du coût que peut entraîner une lecture historico-critique des textes religieux dans un contexte musulman. Abu Zayd développa une herméneutique insistant sur l’historicité et le contexte culturel du Coran ; il fut accusé d’apostasie, une juridiction égyptienne ordonna l’annulation de son mariage, et lui et son épouse quittèrent l’Égypte pour les Pays-Bas en 1995 après des menaces de mort répétées. Voir Georges Tamer, « Nasr Hamid Abu Zayd », <em>International Journal of Middle East Studies</em>, vol. 43, no 1 (2011), DOI 10.1017/S0020743810001558. Plus largement, les lois et sanctions relatives au blasphème et à l’apostasie continuent, dans plusieurs pays, de restreindre l’espace disponible pour certaines formes de critique religieuse. <a class="back" href="#ref-35">↩</a></p>
+<p class="note" id="note-36"><span class="num">36.</span> Yasir Qadhi, entretien publié en juillet 2025, à propos du regard de l’académie occidentale sur la méthode sunnite traditionnelle d’authentification des hadiths : « Nobody in the academy affirms the Muslim Sunni science of hadith. Nobody. It is considered to be completely discredited. I’m just being factual. » La traduction dans le corps du texte est la nôtre. Qadhi précisa ensuite qu’il décrivait ici le standard de l’histoire critique occidentale et non sa propre position religieuse : il continue de défendre l’<em>isnād</em> comme une méthode d’une grande valeur dans le cadre islamique. <a class="back" href="#ref-36">↩</a></p>
+</div>
+</div>
+</section>
+
+<footer>Essai · Religion &amp; histoire · Version magazine</footer>
+
+<script>
+(function(){
+  const bar=document.getElementById('progress');
+  function update(){
+    const h=document.documentElement;
+    const max=h.scrollHeight-h.clientHeight;
+    const p=max>0?(h.scrollTop/max)*100:0;
+    bar.style.width=p+'%';
+  }
+  document.addEventListener('scroll',update,{passive:true});
+  update();
+})();
+</script>
+</body>
+</html>
