@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f3ede2">
+<title>A Debt of Gratitude</title>
+<meta name="description" content="A personal essay on the study of Islam, the rediscovery of Christianity, and the meaning of religious proximity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ede2;--paper2:#ebe2d4;--ink:#1a1917;--soft:#575149;--faint:#83796d;
+  --rule:#cbbfaa;--accent:#6b3742;--accent2:#40252c;--card:#faf6ee;
+  --max:720px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent2)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;padding:1.1rem max(1.25rem,env(safe-area-inset-left));z-index:10}
+.topbar a{text-decoration:none;color:var(--accent);font:600 .67rem/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.5rem}
+.hero{min-height:min(64vh,600px);display:grid;place-items:center;padding:6.5rem 1.5rem 4.5rem;background:radial-gradient(circle at 50% 8%,rgba(107,55,66,.10),transparent 28rem),var(--paper);border-bottom:1px solid var(--rule)}
+.hero-inner{max-width:890px;text-align:center}
+.kicker{font:700 .68rem/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.8rem}
+h1{font:550 clamp(3.1rem,8.4vw,6.8rem)/.95 Fraunces,Georgia,serif;letter-spacing:-.043em;margin:0;text-wrap:balance}
+.act{position:relative;padding:4.5rem 1.5rem}
+.prose{max-width:var(--max);margin:0 auto}
+.act h2{margin:0 0 2.1rem;font:700 1.17rem/1.35 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.act p{margin:0 0 1.42rem}
+.act p:last-child{margin-bottom:0}
+.act .lede{font-size:1.2rem;line-height:1.64}
+.act .beat{font-family:Fraunces,Georgia,serif;font-size:1.05rem;line-height:1.55;font-style:italic;color:var(--soft);margin:1.9rem 0}
+.act .isolate{font-family:Fraunces,Georgia,serif;font-size:1.13rem;line-height:1.55;margin:2rem 0;color:var(--accent2)}
+.act ul{margin:1.4rem 0 1.9rem;padding-left:1.45rem}
+.act li{padding-left:.25rem;margin:0 0 .6rem}
+.act li::marker{color:var(--accent)}
+.act.archive{background:linear-gradient(180deg,var(--paper),#eee5d7)}
+.act.history{background:linear-gradient(180deg,#eee5d7,#f1ece2)}
+.act.unity{background:linear-gradient(180deg,#f1ece2,#eee8e7)}
+.act.resemblance{background:linear-gradient(180deg,#eee8e7,#f1eee7)}
+.act.authority{background:linear-gradient(180deg,#f1eee7,#f3ede2)}
+.act.closing{background:radial-gradient(circle at 50% 83%,rgba(107,55,66,.075),transparent 36rem),var(--paper);padding-bottom:4rem}
+.pullquote{margin:1.8rem 0 2rem;padding:1.2rem 1.4rem;border-left:3px solid var(--accent);background:rgba(250,246,238,.7);font:italic 400 1.18rem/1.55 Fraunces,Georgia,serif;color:var(--accent2)}
+.final-line{font:400 clamp(1.38rem,3vw,1.78rem)/1.45 Fraunces,Georgia,serif;color:var(--accent2);margin-top:2.1rem!important;text-align:center;text-wrap:balance}
+.final-echo{font:italic 400 clamp(1.55rem,3.5vw,2rem)/1.45 Fraunces,Georgia,serif;color:var(--accent2);text-align:center;text-wrap:balance}
+.endmark{text-align:center;margin:3.2rem 0 0;color:var(--accent);letter-spacing:.45em}
+.companion{padding:2.8rem 1.5rem 4.8rem;background:#e8dfd1;border-top:1px solid var(--rule)}
+.companion details{max-width:var(--max);margin:auto}
+.companion summary{cursor:pointer;font:500 1.4rem/1.4 Fraunces,Georgia,serif;color:var(--accent2)}
+.companion details[open] summary{margin-bottom:1.7rem}
+.note-body{color:var(--soft);font-size:.98em}
+.note-body p{margin:0 0 1.42rem}
+.note-body p:last-child{margin-bottom:0}
+footer{padding:1.8rem 1.5rem 2.5rem;background:#d8cebf;text-align:center;font:600 .64rem/1.5 Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#766c60}
+footer a{color:inherit;text-decoration:none}
+@media(max-width:780px){
+  body{font-size:17.5px}
+  .hero{min-height:0;padding:6.2rem 1.15rem 3.8rem}
+  .act{padding:3.25rem 1.2rem}
+  .act h2{font-size:1.04rem;margin-bottom:1.55rem}
+  .pullquote{padding:1rem 1.15rem}
+  .companion{padding:2.4rem 1.2rem 3.5rem}
+  .act.closing{padding-bottom:3.25rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  .progress,.topbar,footer{display:none!important}
+  body{background:white;color:#000;font-size:11.5pt}
+  .hero{min-height:0;padding:1.5cm 0;background:white}
+  h1{font-size:34pt}
+  .act,.companion{background:white!important;padding:.7cm 0;border:0}
+  .prose,.companion details{max-width:17cm}
+  .act h2{break-after:avoid}
+  .pullquote{background:white}
+  .companion details:not([open])>.note-body{display:block;content-visibility:visible}
+}
+.dateline{font:500 .72rem/1.4 Inter,sans-serif;letter-spacing:.1em;color:var(--faint);margin:1.45rem 0 0}
+.act.closing{background:linear-gradient(180deg,#eee8e7,var(--paper) 22%,var(--paper));}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="topbar" aria-label="Essays"><a href="../">← Essays</a></nav>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Personal essay</div>
+    <h1>A Debt of Gratitude</h1>
+    <p class="dateline"><time datetime="2026-12">December 2026</time></p>
+  </div>
+</header>
+<main>
+<article>
+<section class="act opening" id="opening"><div class="prose">
+<p class="lede">I have always believed in God.</p>
+<p>If I were asked to identify, from an entirely human perspective, the source of that belief, I would have little hesitation: my mother.</p>
+<p>There is the love she gave me, the culture she transmitted to me and, perhaps above all, the example she set. I watched her accomplish so much with so little, mobilise so much energy in the face of so many difficulties, and find within herself such extraordinary reserves of love.</p>
+<p>It seemed perfectly natural to me to see God behind that strength.</p>
+<p>I would not, however, have been able to explain much about the God in whom I believed. My interest in theology came considerably later, and from an unexpected direction.</p>
+</div></section>
+<section class="act archive" id="kensington"><div class="prose">
+<h2>Kensington</h2>
+<p>In October 2023, in the aftermath of the terrorist attacks perpetrated by Hamas in Israel, I witnessed a demonstration against Israel near its embassy in Kensington, London.</p>
+<p>Something about the spectacle profoundly disturbed me.</p>
+<p>Imagine that you have a neighbour with whom your family has been in dispute for generations. Relations between your two households are such that you scarcely acknowledge one another in the street.</p>
+<p>One day, that neighbour loses a child in particularly tragic circumstances. Whatever the merits of your longstanding dispute, would it occur to you to walk up to his front door and insult him while he mourns?</p>
+<p>What would have to happen within us for such behaviour to become conceivable?</p>
+<p>I resolved that day to acquaint myself with the history of what our schoolbooks had called the Arab-Israeli conflict, a subject to which I had paid remarkably little attention.</p>
+<p>And history mattered.</p>
+<p>Hamas had named its offensive the Al-Aqsa Flood. A survey conducted in the weeks that followed revealed widespread Palestinian approval of the decision to launch the offensive. Perceived violations of the sanctity of Al-Aqsa figured prominently among the motives attributed to it.</p>
+<p>I learnt that this sanctuary, traditionally regarded as the third-holiest site in Islam, stands on the very mount which has been sacred to the Jewish people for millennia. For much of its history since the colonisation of the region by the nascent Arab empire in the seventh century, the mount had been under Muslim authority.</p>
+<p>There was clearly a religious dimension to the conflict, although attachment to a sacred place may be as much cultural as religious.</p>
+<p>But reading the founding charter of Hamas led me to a discovery of a rather different nature: a deeply disturbing tradition attributed to Muhammad. It depicts a future in which Jews are hunted and killed, and in which even nature itself calls upon the Muslim, explicitly addressing him as a servant of God, to participate in their killing.</p>
+<p>I might have dismissed this as the product of contemporary extremism had I not discovered that the tradition was preserved in <em>Sahih Muslim</em>, one of the two most authoritative collections of Muhammad's words and deeds in Sunni Islam.</p>
+<p>My inquiry into the history of a conflict had already led me into the study of a religion. I wanted to know more.</p>
+</div></section>
+<section class="act history" id="an-extraordinary-ignorance"><div class="prose">
+<h2>An extraordinary ignorance</h2>
+<p>What surprised me initially was not what I discovered about Islam, but how little I knew about it.</p>
+<p>I considered myself a reasonably curious and reasonably educated man. Yet an entire religious civilisation, with an immense history and a profound influence upon the contemporary world, had somehow escaped my curiosity.</p>
+<p>I remembered September 11. I remembered the terrorist attacks in Paris in 1995, when I was visiting the city and regularly travelling on the RER B. A member of my family had been on the affected train. I remembered Charlie Hebdo and the Bataclan.</p>
+<p>And yet none of these events had prompted me to undertake a serious examination of Islam. I had not even been particularly conscious of its claim to belong to the Abrahamic tradition.</p>
+<p>Largely through the work of critics of Islam, I began to familiarise myself with its sources: the Qur'an, the hadiths and the accounts of Muhammad's life. I discovered its understanding of Christianity and Judaism, its eschatology, its jurisprudence and the extraordinary importance of the prophetic example.</p>
+<p>Some of what I encountered disturbed me deeply. The more I learnt, the more critical I became, both of certain moral teachings and of the historical and theological claims upon which they rested.</p>
+</div></section>
+<section class="act unity" id="the-other-book"><div class="prose">
+<h2>The other book</h2>
+<p>By what right was I subjecting the religion of hundreds of millions of people to such scrutiny when I had never subjected my own to anything comparable?</p>
+<p>Perhaps the same moral difficulties lay hidden in my Scriptures. Perhaps the same historical uncertainties surrounded the prophets, apostles and saints of my own tradition. Perhaps what I regarded as revelation was the product of precisely the sort of historical processes I was beginning to suspect elsewhere.</p>
+<p>I had to look.</p>
+<p>And so it was through the study of Islam that I rediscovered Christianity.</p>
+<p>What followed brought together interests which had previously occupied different places in my life: history, philosophy, ethics, languages and the methods by which we attempt to establish historical truth.</p>
+<p>It also brought me into contact with a Christian world considerably more diverse than the one in which I had grown up. Much of the material I encountered, in English, was Protestant. I discovered theological controversies of which I had scarcely been aware and found myself entertaining serious objections to Catholic doctrines and devotions which had been familiar to me since childhood.</p>
+<p>The intellectual discipline I was demanding of others could hardly stop at the doors of my own Church.</p>
+</div></section>
+<section class="act closing" id="the-question-that-remained"><div class="prose">
+<h2>The question that remained</h2>
+<p>My objections to aspects of Islamic doctrine were becoming increasingly profound. Yet I felt no corresponding hostility towards Muslims as people. Quite the contrary.</p>
+<p>How was I to understand the relationship between these people, whose religious convictions I fundamentally disputed, and the God in whom I believed?</p>
+<p>They had received a religion through their families, their education and their culture. Had I not received mine in much the same way?</p>
+<p>After considerable exploration, I came to the conviction that Christianity was true and that, within Christianity, the Catholic Church was the Church to which I belonged.</p>
+<p>It is not my intention here to retrace the intellectual journey that led me to that conclusion. But within the teaching of that Church lay the answer to a question which had accompanied me almost from the beginning.</p>
+<p>In <em>Lumen Gentium</em> (§16), the Second Vatican Council says of Muslims that they, professing to hold the faith of Abraham,</p>
+<blockquote class="pullquote">along with us adore the one and merciful God, who on the last day will judge mankind.</blockquote>
+<p>In <em>Nostra Aetate</em> (§3), the same Council expresses the Church's esteem for Muslims, whilst acknowledging that they do not recognise Jesus as God.</p>
+<p>The Catholic Church recognises that Muslims worship the one God. It does so without accepting the Qur'an as divine revelation, without compromising its confession of Jesus Christ, and notwithstanding the often painful history of relations between Christians and Muslims.</p>
+<p>As a Christian, I believe that God has revealed himself in Jesus Christ. My Muslim neighbour denies something which is at the very heart of my faith. Yet the God before whom he bows in prayer is not, for that reason, a foreign god.</p>
+<p>We disagree profoundly about what God has revealed of himself. We are not strangers in the most fundamental of our aspirations.</p>
+<p>I find this profoundly humanising.</p>
+<p>And so I owe Islam a debt of gratitude.</p>
+<p>It led me to examine the faith which my mother had given me. And in discovering that faith more fully, I found within it a reason to feel closer to the very people whose religion had first prompted me to undertake the journey.</p>
+<p class="final-echo">Islam brought me closer to Christianity; Christianity brought me closer to those who profess Islam.</p>
+<div class="endmark" aria-hidden="true">· · ·</div>
+</div></section>
+</article>
+</main>
+<footer><a href="../">Essays</a></footer>
+<script>
+(function(){
+  const bar=document.getElementById("progress");
+  function update(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0?Math.max(0,Math.min(100,window.scrollY/max*100)):0)+"%";
+  }
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  update();
+})();
+</script>
+</body>
+</html>
